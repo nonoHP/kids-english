@@ -162,6 +162,7 @@ h2.free{color:#fff;max-width:1240px;margin:24px auto 0;padding:0 max(4vw,16px);f
 .xbox.one{grid-template-columns:1fr}
 .xbox svg{width:100%;height:auto}
 .sil svg{filter:brightness(0)}
+.choice .cn{font:700 18px/1.2 Fredoka,sans-serif;margin-top:4px}
 .lesson .kd{margin-bottom:10px}
 .note{color:#fff;font-size:14px;margin:14px 0 0}
 .cele{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5}
@@ -698,6 +699,60 @@ k:[{p:'v:Hayabusa',sil:1,ja:'くらやみに だれか いるよ。ヒントを 
 {p:'v:Doctor Yellow',sil:1,ja:'めずらしい しんかんせんだよ。',q:"I'm yellow. I check the rails. Who am I?",a:"You're Doctor Yellow!",n:[['doctor','yellow']],h:'きいろい しんかんせん。「ドクター イエロー」。'},
 {p:'train',sil:1,ja:'とっきゅう だよ。',q:"I'm white with a pink line. Who am I?",a:"You're Hitachi!",n:[['hitachi','tachi','hitachy']],h:'しろくて あかむらさきの せん。「ひたち」。'},
 {p:'car',sil:1,ja:'さいごは くるま。',q:"I'm a Toyota car. I'm blue. Who am I?",a:"You're Sienta!",n:[['sienta','sienna','cienta','sienda','sianta']],h:'トヨタの あおい くるま。「シエンタ」。'}]}];
+/* ===== ざいりょう（じつぶつの くるま・ホークスの せんしゅ）で まいかい ちがう もんだいを つくる ===== */
+const pick=a=>a[rnd(a.length)];
+const hsl=h=>{const n=parseInt(h.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let hh=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));hh=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;hh*=60;if(hh<0)hh+=360}return[hh,s,l]};
+const cname=hex=>{if(!/^#[0-9a-f]{6}$/i.test(hex||''))return null;const[h,s,l]=hsl(hex);if(l>.9&&s<.3)return'white';if(l<.17)return'black';if(s<.38)return null;if(l>.72&&(h>=300||h<12))return'pink';if((h<12||h>=348)&&l>=.32&&l<=.66)return'red';if(h>=15&&h<38&&l>=.4&&l<=.7&&s>.5)return'orange';if(h>=12&&h<40&&l>=.16&&l<=.36)return'brown';if(h>=42&&h<62&&l>=.4&&l<=.75&&s>.55)return'yellow';if(h>=80&&h<170&&l>=.2&&l<=.65)return'green';if(h>=195&&h<250&&l>=.25&&l<=.7)return'blue';if(h>=262&&h<295)return'purple';return null};
+const isT=v=>v.k==='s'||v.k==='l';
+const vcol=v=>cname(isT(v)?(v.c2!==v.c1?v.c2:v.c1):v.c1);
+const gk=v=>isT(v)?'train':v.x==='police'?'police car':v.x==='amb'?'ambulance':v.x==='fire'||v.shape==='ladder'?'fire truck':v.shape==='bus'?'bus':['truck','packer','mixer'].includes(v.shape)?'truck':HEAVY[v.shape]?null:'car';
+const GKN={train:['train','trains','bullet','express'],car:['car','cars'],bus:['bus','buses','boss'],truck:['truck','trucks','track'],'police car':['police','car'],ambulance:['ambulance'],'fire truck':['fire','truck','engine']};
+const an=w=>/^[aeiou]/i.test(w)?'an '+w:'a '+w;
+const pl=w=>w==='bus'?'buses':w+'s';
+const toks=v=>String(v.en).toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>=3);
+const VQ=VEH.filter(v=>gk(v));
+const CARQ=VQ.filter(v=>gk(v)==='car');
+const PQ=PL.filter(p=>!p.ik&&p.pos!=='manager'&&/[一-龥]/.test(p.name));
+const sur=p=>p.en.split(' ').pop();
+const sja=p=>p.name.split(' ')[0];
+const NK='ゼロ ワン ツー スリー フォー ファイブ シックス セブン エイト ナイン テン イレブン トゥエルブ サーティーン フォーティーン フィフティーン シックスティーン セブンティーン エイティーン ナインティーン トゥエンティ'.split(' ');
+const NH={1:['won','want'],2:['to','too'],3:['tree','free'],4:['for','fore'],5:['fife'],6:['sex','sick'],8:['ate','eat'],9:['nein','night'],10:['tin','then']};
+const numAlt=n=>[NUMW(n),String(n),NUMW(n).replace('-',' '),...(NH[n]||[])];
+const COLJ={red:'あか',blue:'あお',green:'みどり',yellow:'きいろ',white:'しろ',black:'くろ',pink:'ピンク',orange:'オレンジ',brown:'ちゃいろ',purple:'むらさき'};
+const COLK={red:'レッド',blue:'ブルー',green:'グリーン',yellow:'イエロー',white:'ホワイト',black:'ブラック',pink:'ピンク',orange:'オレンジ',brown:'ブラウン',purple:'パープル'};
+const CALT={red:['red','read','rid','bread'],blue:['blue','blew'],green:['green','greens','queen','grin'],yellow:['yellow','yello','jello'],white:['white','wide','wait','whyte'],black:['black','block','blank'],pink:['pink','pinky'],orange:['orange','oranges'],brown:['brown','braun','browne'],purple:['purple','pupil']};
+const VC={};VQ.forEach(v=>{if(v.x)return;const c=vcol(v);if(c&&COLJ[c])(VC[c]=VC[c]||[]).push(v)});
+const CS4=Object.keys(VC).filter(c=>VC[c].length>=1);
+const LN={A:['a','ay','hey','eh'],B:['b','be','bee'],C:['c','see','sea','si'],D:['d','dee','the'],E:['e','ee','he'],F:['f','ef','eff'],G:['g','gee','ji'],H:['h','age','each','ache'],I:['i','eye','aye'],J:['j','jay'],K:['k','kay','okay','cay'],L:['l','el','elle','al'],M:['m','em','im'],N:['n','en','an','in','and'],O:['o','oh','owe'],P:['p','pee','pea'],Q:['q','queue','cue','kyu'],R:['r','are','our','ar'],S:['s','es','ess','yes'],T:['t','tea','tee'],U:['u','you','yu'],V:['v','vee','we'],W:['w','double','doubleyou'],X:['x','ex','eggs'],Y:['y','why','wai'],Z:['z','zee','zed']};
+const VL=VQ.filter(v=>/^[A-Za-z]/.test(v.en));
+const FEEL=['fine','good','great','happy','ok','okay','sleepy','hungry','tired','sad'];
+const chPic=(v,showName)=>`${pic(v.id)}${showName?`<div class="cn">${esc(v.en)}</div>`:''}`;
+const YNQ=[['yes','yeah','yep','no','nope']];
+/* Day1 あいさつ */
+Object.assign(LES[0],{kn:2,kg:i=>i%2?(v=>({p:v.id,ja:`${esc(v.ja)}が あいさつ しているよ。「ナイス トゥ ミート ユー」で こたえよう。`,q:`Hello! I'm the ${esc(v.en)}. Nice to meet you.`,a:'Nice to meet you, too.',n:[['nice','meet']],h:'「ナイス トゥ ミート ユー トゥー」。'}))(pick(VQ)):(p=>({p:'p:'+p.no,ja:`ホークスの ${esc(sja(p))}せんしゅが あいさつ しているよ。「ハロー」と かえして、じぶんの なまえも いおう。`,q:`Hello! I'm ${esc(sur(p))}. What's your name?`,a:"Hello! I'm (なまえ).",n:[['hello','hi','hey',"i'm",'im','name']],h:'「ハロー、アイム 〜」。〜に じぶんの なまえ。'}))(pick(PQ))});
+/* Day2 きもち */
+Object.assign(LES[1],{kn:2,kg:i=>(p=>({p:'p:'+p.no,ja:`${esc(sja(p))}せんしゅに「げんき？」と きかれたよ。いまの きもちで こたえよう。`,q:'How are you?',a:"I'm fine, thank you.",n:[FEEL],h:'「アイム ファイン」「アイム ハッピー」「アイム スリーピー」など。'}))(pick(PQ))});
+/* Day3 かず */
+Object.assign(LES[2],{kn:2,cg:w=>`m:${pick(CARQ).id}:${w.x}`,
+qg:()=>{const v=pick(VQ),n=1+rnd(10);const cs=shuf([n,...shuf([1,2,3,4,5,6,7,8,9,10].filter(x=>x!==n)).slice(0,2)]);return{say:NUMW(n),msg:`${NUMW(n)} = ${n}`,ch:cs.map(c=>({h:pic(`m:${v.id}:${c}`),ok:c===n}))}},
+kg:i=>{if(i%2===0){const P=PQ.filter(p=>+p.no>=1&&+p.no<=20);const p=pick(P),n=+p.no;return{p:'p:'+p.no,ja:`${esc(sja(p))}せんしゅの せばんごうは なんばん？`,q:"What's his number?",a:NUMW(n)[0].toUpperCase()+NUMW(n).slice(1)+'.',n:[numAlt(n)],h:`${n}は「${NK[n]}」。`}}const v=pick(VQ),n=2+rnd(8),g=gk(v);return{p:`m:${v.id}:${n}`,ja:`${esc(v.ja)}が ならんで いるよ。いくつ かな？`,q:`How many ${pl(g)}?`,a:NUMW(n)[0].toUpperCase()+NUMW(n).slice(1)+'.',n:[numAlt(n)],h:`${n}は「${NK[n]}」。`}}});
+/* Day4 いろ */
+Object.assign(LES[3],{kn:3,cg:w=>VC[w.w]&&VC[w.w].length?pick(VC[w.w]).id:null,
+qg:()=>{const c=pick(CS4),others=shuf(CS4.filter(x=>x!==c)).slice(0,3);const ch=shuf([c,...others]).map(x=>({h:chPic(pick(VC[x])),ok:x===c}));return{say:c,msg:`${c} = ${COLJ[c]}`,ch}},
+kg:i=>{const c=pick(CS4),v=pick(VC[c]);return{p:v.id,ja:`${esc(v.ja)}は なにいろ かな？`,q:'What color is it?',a:`It's ${c}.`,n:[CALT[c]],h:`${COLJ[c]}は「${COLK[c]}」。「イッツ ${COLK[c]}」。`}}});
+/* Day5 すきな もの */
+Object.assign(LES[4],{kn:3,kg:i=>{if(i%3===0){const v=pick(VQ);return{p:v.id,ja:`${esc(v.ja)}は すき？`,q:`Do you like the ${esc(v.en)}?`,a:'Yes, I do.',n:YNQ,h:'すきなら「イエス アイ ドゥ」、ちがうなら「ノー アイ ドント」。'}}if(i%3===1){const p=pick(PQ);return{p:'p:'+p.no,ja:`ホークスの ${esc(sja(p))}せんしゅは すき？`,q:`Do you like ${esc(sur(p))}?`,a:'Yes, I do.',n:YNQ,h:'「イエス アイ ドゥ」か「ノー アイ ドント」。'}}const a=pick(CARQ),b=pick(VQ.filter(v=>gk(v)==='train'));return{p:a.id,ja:`くるまと でんしゃ、どっちが すき？「アイ ライク 〜」で こたえよう。`,q:'Cars or trains? What do you like?',a:'I like trains.',n:[['like','cars','trains','car','train']],h:'「アイ ライク カーズ」か「アイ ライク トレインズ」。'}}});
+/* Day6 アルファベット */
+Object.assign(LES[5],{kn:3,
+qg:()=>{const L=pick(Object.keys(LN).filter(x=>VL.some(v=>v.en[0].toUpperCase()===x)));const t=pick(VL.filter(v=>v.en[0].toUpperCase()===L));const o=shuf(VL.filter(v=>v.en[0].toUpperCase()!==L)).slice(0,2);return{say:L,msg:`${L} … ${t.en}`,ch:shuf([t,...o]).map(v=>({h:chPic(v,1),ok:v===t}))}},
+sg:()=>{const P=[...new Map(VQ.filter(v=>/^[A-Za-z]{3,5}$/.test(v.en)).map(v=>[v.en.toUpperCase(),v])).values()];return [...LES[5].spell.slice(0,2),...shuf(P).slice(0,2).map(v=>({w:v.en.toUpperCase(),a:v.id,j:v.ja}))]},
+kg:i=>{const v=pick(VL),L=v.en[0].toUpperCase();return{p:v.id,ja:`${esc(v.ja)}の えいごの なまえは「${esc(v.en)}」。さいしょの もじは なにかな？`,q:`${esc(v.en)}. What's the first letter?`,a:`${L}.`,n:[LN[L]],h:`さいしょの もじは「${L}」。`}}});
+/* Day7 かたち */
+Object.assign(LES[6],{kn:1,kg:i=>{const v=pick(CARQ);return{p:v.id,ja:`${esc(v.ja)}の タイヤは どんな かたち かな？`,q:'What shape are the wheels?',a:"They're circles.",n:[['circle','circles','round','circa']],h:'まるは「サークル」。'}}});
+/* Day8 なにかな？ */
+Object.assign(LES[7],{kn:3,kg:i=>{const v=pick(VQ),g=gk(v);return{p:v.id,zoom:`${rnd(60)} ${10+rnd(30)} 60 45`,ja:'えの いちぶ だけ みえて いるよ。なにかな？',q:"What's this?",a:`It's ${an(g)}.`,n:[[...GKN[g],...toks(v)]],h:`${esc(v.ja)}だよ。えいごで「${g}」。`}}});
+/* Day9 だれでしょう */
+Object.assign(LES[8],{kn:2,kg:i=>{const v=pick(VQ.filter(x=>vcol(x))),c=vcol(v),g=gk(v);return{p:v.id,sil:1,ja:'くらやみに だれか いるよ。ヒントを きいて「ユーアー ア 〜」で こたえよう。',q:`I'm ${c}. I'm ${an(g)}. Who am I?`,a:`You're ${an(g)}!`,n:[[...GKN[g],...toks(v)]],h:`いろは ${COLJ[c]}。${esc(v.ja)}（えいごで ${g}）だよ。「ユーアー ${an(g)}」。`}}});
 /* よみあげ（にほんご・えいご を じゅんばんに） */
 const jaV=()=>{try{return speechSynthesis.getVoices().find(v=>/^ja/i.test(v.lang))||null}catch(e){return null}};
 const seq=(list,done)=>{try{speechSynthesis.cancel();list.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x.t);const ja=x.l==='ja';u.lang=ja?'ja-JP':'en-US';u.rate=x.r||(ja?1:.85);const v=ja?jaV():voice;if(v)u.voice=v;if(done&&i===list.length-1)u.onend=done;speechSynthesis.speak(u)})}catch(e){}};
@@ -720,15 +775,17 @@ const renderStep=()=>{L.h=null;$('lesson').innerHTML=lHead();({cards:stCards,qui
 const stepDone=()=>{const d=L.d,st=stepsOf(d),s=st[L.si],p=LP(d);if(!p.s.includes(s))p.s.push(s);save();if(L.si<st.length-1){L.si++;renderStep();$('route').scrollIntoView({block:'start'})}else dayClear()};
 const dayClear=()=>{const d=L.d,p=LP(d);p.c=true;save();cele(`Day ${d+1} clear!`);seq([{t:`Day ${d+1} clear! Great job!`,l:'en'}]);$('lesson').innerHTML=`<div class="res"><b style="font-size:32px">Day${d+1} クリア！</b><div class="stars">${'★'.repeat(p.st||0)}${'☆'.repeat(5-(p.st||0))}</div><p>かいわで ヒントなしに せいかいした かずが ほしに なるよ。</p><div class="kbtn" style="justify-content:center">${d+1<LES.length?`<button class="big" data-act="nextday">Day${d+2} へ すすむ</button>`:'<b>Let\'s Try! 1 を ぜんぶ クリア！</b>'}<button class="chip" data-act="back">せんろへ もどる</button></div></div>`};
 /* 1. カード */
-const stCards=()=>{const ws=LES[L.d].w;L.seen=new Set();$('lb').innerHTML=`<p class="how">カードを ぜんぶ タップして、まねして いおう（<b id="lCnt">0</b> / ${ws.length}）</p><div class="cards">${ws.map((w,i)=>`<button class="card" data-i="${i}">${wPic(w)}<div class="w">${w.w}</div><div class="k">${w.k}</div><div class="j">${w.j}</div></button>`).join('')}</div>`+nextBar();
+const stCards=()=>{const ws=LES[L.d].w;L.seen=new Set();$('lb').innerHTML=`<p class="how">カードを ぜんぶ タップして、まねして いおう（<b id="lCnt">0</b> / ${ws.length}）</p><div class="cards">${ws.map((w,i)=>`<button class="card" data-i="${i}">${wPic(LES[L.d].cg?{...w,a:LES[L.d].cg(w)||w.a}:w)}<div class="w">${w.w}</div><div class="k">${w.k}</div><div class="j">${w.j}</div></button>`).join('')}</div>`+nextBar();
 L.h=b=>{if(!b.classList.contains('card'))return;const w=ws[+b.dataset.i];say(w.say||w.w,.8);b.classList.add('heard','say');setTimeout(()=>b.classList.remove('say'),700);L.seen.add(b.dataset.i);$('lCnt').textContent=L.seen.size;if(L.seen.size===ws.length)$('lNext').classList.add('pulse')}};
 /* 2. クイズ */
-const stQuiz=()=>{const ws=LES[L.d].w;L.q={r:0,t:null,lock:false};
-const round=()=>{let t;do{t=ws[rnd(ws.length)]}while(L.q.t&&t===L.q.t&&ws.length>1);L.q.t=t;L.q.lock=false;const ch=shuf([t,...shuf(ws.filter(w=>w!==t)).slice(0,Math.min(3,ws.length-1))]);$('lb').innerHTML=`<div class="kbtn"><button class="big alt" data-act="qplay">もういちど きく</button><span class="cnt">${L.q.r+1} / 5 もんめ</span></div><div class="msg" id="lMsg" aria-live="polite"></div><div class="choices">${ch.map(w=>`<button class="choice" data-w="${ws.indexOf(w)}">${wPic(w)}</button>`).join('')}</div>`;setTimeout(()=>say(t.w,.8),250)};
-L.qplay=()=>say(L.q.t.w,.7);
-L.h=b=>{if(!b.classList.contains('choice')||L.q.lock)return;if(ws[+b.dataset.w]===L.q.t){L.q.lock=true;b.classList.add('ok');fx(1);$('lMsg').textContent=`せいかい！ ${L.q.t.w} = ${L.q.t.j}`;$('lMsg').className='msg good';L.q.r++;setTimeout(()=>{if(L.q.r>=5){cele('Great!');stepDone()}else round()},1100)}else{fx(0);b.classList.remove('ng');void b.offsetWidth;b.classList.add('ng');$('lMsg').textContent='おしい！ もういちど きいてね';$('lMsg').className='msg';say(L.q.t.w,.7)}};round()};
+const stQuiz=()=>{const D=LES[L.d],ws=D.w;L.q={r:0,cur:null,lock:false,last:null};
+const cw=w=>D.cg?{...w,a:D.cg(w)||w.a}:w;
+const wordRound=()=>{let t;do{t=pick(ws)}while(t===L.q.last&&ws.length>1);L.q.last=t;const ch=shuf([t,...shuf(ws.filter(w=>w!==t)).slice(0,Math.min(3,ws.length-1))]);return{say:t.w,msg:`${t.w} = ${t.j}`,ch:ch.map(w=>({h:wPic(cw(w)),ok:w===t}))}};
+const round=()=>{const R=(D.qg&&L.q.r%2===1)?D.qg():wordRound();L.q.cur=R;L.q.lock=false;$('lb').innerHTML=`<div class="kbtn"><button class="big alt" data-act="qplay">もういちど きく</button><span class="cnt">${L.q.r+1} / 6 もんめ</span></div><div class="msg" id="lMsg" aria-live="polite"></div><div class="choices">${R.ch.map(c=>`<button class="choice" data-ok="${c.ok?1:0}">${c.h}</button>`).join('')}</div>`;setTimeout(()=>say(R.say,.8),250)};
+L.qplay=()=>say(L.q.cur.say,.7);
+L.h=b=>{if(!b.classList.contains('choice')||L.q.lock)return;if(b.dataset.ok==='1'){L.q.lock=true;b.classList.add('ok');fx(1);$('lMsg').textContent='せいかい！ '+L.q.cur.msg;$('lMsg').className='msg good';L.q.r++;setTimeout(()=>{if(L.q.r>=6){cele('Great!');stepDone()}else round()},1100)}else{fx(0);b.classList.remove('ng');void b.offsetWidth;b.classList.add('ng');$('lMsg').textContent='おしい！ もういちど きいてね';$('lMsg').className='msg';say(L.q.cur.say,.7)}};round()};
 /* 3. スペル */
-const stSpell=()=>{const it=LES[L.d].spell;L.sp={i:0,pos:0};
+const stSpell=()=>{const it=LES[L.d].sg?LES[L.d].sg():LES[L.d].spell;L.sp={i:0,pos:0};
 const draw=()=>{const P=it[L.sp.i],pos=L.sp.pos;$('lTrain').innerHTML=loco+P.w.split('').map((c,i)=>`<div class="slot${i<pos?' f':''}">${i<pos?c:''}</div>`).reverse().join('')};
 const word=()=>{const P=it[L.sp.i];L.sp.pos=0;let Ls=shuf(P.w.split(''));if(Ls.join('')===P.w&&Ls.length>1)Ls=Ls.reverse();$('lb').innerHTML=`<p class="how">${L.sp.i+1} / ${it.length}　きいろい もじを じゅんばんに タップしよう。</p><div class="spell"><div class="pic">${pic(P.a)}<div><div class="j">${P.j}</div><div class="cnt">${P.w.length}もじ</div></div></div><div><div class="msg" id="lMsg"></div><div class="track"><div class="trainrow" id="lTrain"></div><div class="rail"></div></div><div class="tiles">${Ls.map(c=>`<button class="tile" data-c="${c}">${c}</button>`).join('')}</div><div class="kbtn" style="margin-top:12px"><button class="big alt" data-act="shint">ヒント</button></div></div></div>`;draw();say(P.w.toLowerCase(),.8)};
 L.shint=()=>{const P=it[L.sp.i];const t=[...document.querySelectorAll('#lb .tile')].find(b=>!b.disabled&&b.dataset.c===P.w[L.sp.pos]);if(t)t.classList.add('hint');say(P.w.toLowerCase(),.6)};
@@ -743,7 +800,7 @@ const ok=()=>{if(L.sk.lock)return;L.sk.lock=true;fx(1);S.said++;score();$('lMsg'
 L.smodel=()=>say(it[L.sk.i].e.replace(/\(.*?\)/,''),.7);L.spass=ok;
 L.heard=a=>{if(kMatch(a,it[L.sk.i].n))ok();else{L.sk.f++;fx(0);$('lMsg').textContent=L.sk.f>=2?'おてほんを きいて、もういちど。むずかしければ「いえた！」で すすもう':'もういちど いってみよう';$('lMsg').className='msg';L.smodel()}};one()};
 /* 6. かいわ */
-const stKaiwa=()=>{const qs=LES[L.d].k;L.k={i:0,tr:0,ok:0,lock:false,rev:false};
+const stKaiwa=()=>{const D=LES[L.d],kn=D.kg?(D.kn||2):0,keep=shuf(D.k.map((_,i)=>i)).slice(0,5-kn).sort((x,y)=>x-y);const qs=[...keep.map(i=>D.k[i]),...Array.from({length:kn},(_,i)=>D.kg(i))];L.k={i:0,tr:0,ok:0,lock:false,rev:false};
 const draw=()=>{const K=L.k,q=qs[K.i];$('lb').innerHTML=`<div class="kd">${qs.map((_,i)=>`<i class="${i<K.i?'on':i===K.i?'now':''}"></i>`).join('')}</div><div class="kgrid"><div class="pic${q.sil&&!K.rev?' sil':''}">${pic(q.p,K.rev?null:q.zoom)}</div><div><div class="bub"><div class="who">せんせい</div><div>${q.ja}</div><div class="bq">${q.q}</div></div>${K.tr>=1?`<div class="bub hint"><div class="who">ヒント</div>${q.h}</div>`:''}${K.tr>=2?`<div class="bub model"><div class="who">おてほん（まねしてね）</div><b>${q.a}</b></div>`:''}<div class="msg" id="lMsg" aria-live="polite"></div><div class="microw">${MICB}<div class="kbtn"><button class="big alt" data-act="krep">もういちど きく</button><button class="chip" data-act="khint">ヒント</button><button class="chip" data-act="kpass">いえた！</button></div></div><div class="heardt" id="lHeard">${Rec?'':NOMIC}</div></div></div>`};
 const ask=()=>{const q=qs[L.k.i];seq([{t:q.ja,l:'ja'},{t:q.q,l:'en'}])};
 const next=()=>{const K=L.k;K.i++;if(K.i>=qs.length){const p=LP(L.d);p.st=Math.max(p.st||0,K.ok);save();stepDone()}else{K.tr=0;K.rev=false;K.lock=false;draw();ask()}};
