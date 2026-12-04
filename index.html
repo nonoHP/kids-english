@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>のりもの やきゅう えいご</title>
+<title>そうまの えいご</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
 <style>
@@ -256,7 +256,7 @@ body.lock{overflow:hidden}
 </head>
 <body>
 <header class="top">
-  <h1>のりもの×やきゅう えいご<small>えを タップすると えいごで よむよ</small></h1>
+  <h1>そうまの のりもの×やきゅう えいご<small>えを タップすると えいごで よむよ</small></h1>
   <div class="board" aria-label="スコアボード">
     <div><b id="sR">0</b><span>ホームラン</span></div>
     <div><b id="sH">0</b><span>きいた</span></div>
@@ -266,7 +266,7 @@ body.lock{overflow:hidden}
 </header>
 <svg class="scene" id="scene" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
 <div class="wrap" id="route">
-  <div class="rhead"><h2>まなびの せんろ</h2><p>もんぶかがくしょうの きょうざい「Let's Try! 1」の じゅんばんで すすむよ。えき（Day）ごとに ウォームアップ（カード・クイズ）→ きく → まねる → こたえる → ロールプレイ。きく・はなすが いちばん だいじ！</p></div>
+  <div class="rhead"><h2>そうまの まなびの せんろ</h2><p>もんぶかがくしょうの きょうざい「Let's Try! 1」の じゅんばんで すすむよ。えき（Day）ごとに ウォームアップ（カード・クイズ）→ きく → まねる → こたえる → ロールプレイ。きく・はなすが いちばん だいじ！</p></div>
   <div class="stations" id="map"></div>
   <div class="pane lesson" id="lesson" hidden></div>
 </div>
@@ -705,9 +705,9 @@ const LES=[
 {u:'Hello!',t:'あいさつ',
 w:[{w:'hello',j:'こんにちは',k:'ハロー',a:'wave'},{w:'good morning',j:'おはよう',k:'グッド モーニング',a:'sun'},{w:'goodbye',j:'さようなら',k:'グッバイ',a:'bye'},{w:'see you',j:'またね',k:'シー ユー',a:'bye'},{w:'thank you',j:'ありがとう',k:'サンキュー',a:'thanks'}],
 ph:[{e:"Hello! I'm Hayabusa.",j:'こんにちは！ ぼくは はやぶさ。',a:'v:Hayabusa'},{e:"Hello! I'm Hitachi.",j:'こんにちは！ わたしは ひたち。',a:'train'},{e:'Nice to meet you.',j:'はじめまして。',a:'wave'},{e:'Goodbye. See you.',j:'さようなら。またね。',a:'bye'},{e:'Thank you!',j:'ありがとう！',a:'thanks'}],
-sp:[{e:'Hello!',j:'こんにちは！',p:'wave',n:[['hello','hi','hey','hallo','halo']]},{e:"I'm (じぶんの なまえ).",j:'わたしは 〜です。',p:'hawks',n:[["i'm",'im','i am','my name','name']]},{e:'Goodbye! See you!',j:'さようなら！ またね！',p:'bye',n:[['bye','goodbye','see']]}],
+sp:[{e:'Hello!',j:'こんにちは！',p:'wave',n:[['hello','hi','hey','hallo','halo']]},{e:"I'm Soma.",j:'そうまです。',p:'hawks',n:[["i'm",'im','i am','my name','name','soma','sohma','sooma']]},{e:'Goodbye! See you!',j:'さようなら！ またね！',p:'bye',n:[['bye','goodbye','see']]}],
 k:[{p:'wave',ja:'あいさつは「ハロー」。いって みよう。',q:'Hello!',a:'Hello!',n:[['hello','hi','hey','hallo','halo']],h:'「ハロー」って げんきに いおう。'},
-{p:'hawks',ja:'なまえを きかれたら「アイム 〜」。〜に じぶんの なまえを いれてね。',q:"What's your name?",a:"I'm (なまえ).",n:[["i'm",'im','i am','my name','name']],h:'「アイム」の あとに なまえ。たとえば「アイム ケン」。'},
+{p:'hawks',ja:'なまえを きかれたら「アイム そうま」って こたえよう。',q:"What's your name?",a:"I'm Soma.",n:[["i'm",'im','i am','my name','name','soma','sohma','sooma']],h:'「アイム そうま」。'},
 {p:'v:Hayabusa',ja:'はやぶさが あいさつ しているよ。「ナイス トゥ ミート ユー」は「はじめまして」。',q:"Hello! I'm Hayabusa. Nice to meet you.",a:'Nice to meet you, too.',n:[['nice','meet']],h:'「ナイス トゥ ミート ユー」。さいごに「トゥー（も）」を つけると もっと いいよ。'},
 {p:'sun',ja:'あさの あいさつは「グッド モーニング」。',q:'Good morning!',a:'Good morning!',n:[['morning']],h:'「グッド モーニング」。'},
 {p:'bye',ja:'さようならは「グッバイ」。「シー ユー」は「またね」。',q:'Goodbye!',a:'Goodbye! See you!',n:[['bye','goodbye','see']],h:'「グッバイ」か「シー ユー」。'}]},
@@ -813,7 +813,7 @@ const FEEL=['fine','good','great','happy','ok','okay','sleepy','hungry','tired',
 const chPic=(v,showName)=>`${pic(v.id)}${showName?`<div class="cn">${esc(v.en)}</div>`:''}`;
 const YNQ=[['yes','yeah','yep','no','nope']];
 /* Day1 あいさつ */
-Object.assign(LES[0],{kn:2,kg:i=>i%2?(v=>({p:v.id,ja:`${esc(v.ja)}が あいさつ しているよ。「ナイス トゥ ミート ユー」で こたえよう。`,q:`Hello! I'm the ${esc(v.en)}. Nice to meet you.`,a:'Nice to meet you, too.',n:[['nice','meet']],h:'「ナイス トゥ ミート ユー トゥー」。'}))(pick(VQ)):(p=>({p:'p:'+p.no,ja:`ホークスの ${esc(sja(p))}せんしゅが あいさつ しているよ。「ハロー」と かえして、じぶんの なまえも いおう。`,q:`Hello! I'm ${esc(sur(p))}. What's your name?`,a:"Hello! I'm (なまえ).",n:[['hello','hi','hey',"i'm",'im','name']],h:'「ハロー、アイム 〜」。〜に じぶんの なまえ。'}))(pick(PQ))});
+Object.assign(LES[0],{kn:2,kg:i=>i%2?(v=>({p:v.id,ja:`${esc(v.ja)}が あいさつ しているよ。「ナイス トゥ ミート ユー」で こたえよう。`,q:`Hello! I'm the ${esc(v.en)}. Nice to meet you.`,a:'Nice to meet you, too.',n:[['nice','meet']],h:'「ナイス トゥ ミート ユー トゥー」。'}))(pick(VQ)):(p=>({p:'p:'+p.no,ja:`ホークスの ${esc(sja(p))}せんしゅが あいさつ しているよ。「ハロー、アイム そうま」と かえそう。`,q:`Hello! I'm ${esc(sur(p))}. What's your name?`,a:"Hello! I'm Soma.",n:[['hello','hi','hey',"i'm",'im','name','soma','sohma','sooma']],h:'「ハロー、アイム そうま」。'}))(pick(PQ))});
 /* Day2 きもち */
 Object.assign(LES[1],{kn:2,kg:i=>(p=>({p:'p:'+p.no,ja:`${esc(sja(p))}せんしゅに「げんき？」と きかれたよ。いまの きもちで こたえよう。`,q:'How are you?',a:"I'm fine, thank you.",n:[FEEL],h:'「アイム ファイン」「アイム ハッピー」「アイム スリーピー」など。'}))(pick(PQ))});
 /* Day3 かず */
@@ -849,39 +849,39 @@ const ME=(t,j,n)=>({me:t,j,n});
 Object.assign(LES[0],{
 li:[{lines:[LI('p:9',"Hello! I'm Yanagita.",'こんにちは！ ぼくは やなぎた。'),LI('v:Hayabusa',"Hello! I'm Hayabusa. Nice to meet you.",'こんにちは！ ぼくは はやぶさ。はじめまして。'),LI('p:9','Nice to meet you, too.','こちらこそ、はじめまして。')],q:'やなぎた せんしゅと あいさつ したのは だれ？',ch:[['v:Hayabusa',1],['v:Komachi',0],['car',0]]},
 {lines:[LI('kid','Good morning!','おはよう！'),LI('p:3',"Good morning! I'm Kondo.",'おはよう！ ぼくは こんどう。'),LI('kid','Thank you! Goodbye!','ありがとう！ さようなら！')],q:'さいしょの あいさつは どれ？',ch:[['sun',1],['bye',0],['thanks',0]]}],
-rp:{scene:'えきの ホームで、やなぎた せんしゅに あったよ！',who:'p:9',turns:[C("Hello! I'm Yanagita."),ME("Hello! I'm (なまえ).",'こんにちは！ わたしは 〜。（じぶんの なまえ）',[['hello','hi','hey',"i'm",'im','name']]),C('Nice to meet you.'),ME('Nice to meet you, too.','こちらこそ、はじめまして。',[['nice','meet']]),C('Here comes the Hitachi! Goodbye!','train'),ME('Goodbye! See you!','さようなら！ またね！',[['bye','goodbye','see']])]}});
+rp:{scene:'えきの ホームで、やなぎた せんしゅに あったよ！',who:'p:9',turns:[C("Hello, Soma! I'm Yanagita."),ME("Hello! I'm Soma.",'こんにちは！ そうまです。',[['hello','hi','hey',"i'm",'im','name','soma','sohma','sooma']]),C('Nice to meet you.'),ME('Nice to meet you, too.','こちらこそ、はじめまして。',[['nice','meet']]),C('Here comes the Hitachi! Goodbye!','train'),ME('Goodbye! See you!','さようなら！ またね！',[['bye','goodbye','see']])]}});
 Object.assign(LES[1],{
 li:[{lines:[LI('p:5','How are you, Shuto?','げんき？ しゅうとう せんしゅ。'),LI('p:23',"I'm sleepy.",'ねむいよ。'),LI('p:5',"Oh! I'm happy!",'そうなんだ！ ぼくは うれしいよ！')],q:'しゅうとう せんしゅは どんな きもち？',ch:[['f:sleepy',1],['f:happy',0],['f:hungry',0]]},
 {lines:[LI('kid','How are you, Kondo?','げんき？ こんどう せんしゅ。'),LI('p:3',"I'm hungry. Let's eat!",'おなかが すいた。たべよう！')],q:'こんどう せんしゅは どんな きもち？',ch:[['f:hungry',1],['f:tired',0],['f:sad',0]]}],
-rp:{scene:'れんしゅうの まえに、やまかわ せんしゅと おはなし。',who:'p:5',turns:[C('Good morning! How are you?'),ME("I'm fine, thank you.",'げんきだよ、ありがとう。（いまの きもちで いいよ）',[FEEL]),ME('How are you?','あいてにも「げんき？」と きいてみよう。',[['how','are','you']]),C("I'm happy! Let's play baseball!",'baseball'),ME('OK!','「オーケー！」と こたえよう。',[['ok','okay','yes','yeah','sure','play']])]}});
+rp:{scene:'れんしゅうの まえに、やまかわ せんしゅと おはなし。',who:'p:5',turns:[C('Good morning, Soma! How are you?'),ME("I'm fine, thank you.",'げんきだよ、ありがとう。（いまの きもちで いいよ）',[FEEL]),ME('How are you?','あいてにも「げんき？」と きいてみよう。',[['how','are','you']]),C("I'm happy! Let's play baseball!",'baseball'),ME('OK!','「オーケー！」と こたえよう。',[['ok','okay','yes','yeah','sure','play']])]}});
 Object.assign(LES[2],{
 li:[{lines:[LI('p:90','How many balls?','ボールは いくつ？'),LI('kid','Five balls.','ボールは 5こ。'),LI('p:90','Good!','いいね！')],q:'ボールは いくつ だった？',ch:[['m:ball:5',1],['m:ball:3',0],['m:ball:8',0]]},
 {lines:[LI('kid',"What's your number, Yanagita?",'やなぎた せんしゅ、ばんごうは なんばん？'),LI('p:9','My number is nine.','ぼくの ばんごうは 9ばん。')],q:'やなぎた せんしゅの ばんごうは？',ch:[['x:9',1],['x:5',0],['x:3',0]]}],
-rp:{scene:'えきで はやぶさと いっしょに かぞえよう。',who:'v:Hayabusa',turns:[C('Hello! How many trains?','m:train:3'),ME('Three.','でんしゃは 3つ。「スリー」',[numAlt(3)]),C('How many cars?','m:car:4'),ME('Four.','くるまは 4だい。「フォー」',[numAlt(4)]),C("What's your favorite number?"),ME('(すきな かず).','すきな かずを えいごで いおう。',[NUM20]),C('Great! Bye!'),ME('Bye!','「バイ！」',[['bye','goodbye','see']])]}});
+rp:{scene:'えきで はやぶさと いっしょに かぞえよう。',who:'v:Hayabusa',turns:[C('Hello, Soma! How many trains?','m:train:3'),ME('Three.','でんしゃは 3つ。「スリー」',[numAlt(3)]),C('How many cars?','m:car:4'),ME('Four.','くるまは 4だい。「フォー」',[numAlt(4)]),C("What's your favorite number?"),ME('(すきな かず).','すきな かずを えいごで いおう。',[NUM20]),C('Great! Bye!'),ME('Bye!','「バイ！」',[['bye','goodbye','see']])]}});
 Object.assign(LES[3],{
 li:[{lines:[LI('p:3','I like blue. Do you like blue?','ぼくは あおが すき。きみは あおが すき？'),LI('p:23',"No, I don't. I like red.",'ううん、すきじゃない。ぼくは あかが すき。')],q:'しゅうとう せんしゅが すきな いろは？',ch:[['v:Komachi',1],['v:Sonic',0],['v:Hayabusa',0]]},
 {lines:[LI('v:Doctor Yellow',"I'm yellow!",'ぼくは きいろ！'),LI('v:Hayabusa',"I'm green!",'ぼくは みどり！'),LI('v:Komachi',"I'm red!",'わたしは あか！')],q:'みどりいろの しんかんせんは どれ？',ch:[['v:Hayabusa',1],['v:Komachi',0],['v:Doctor Yellow',0]]}],
-rp:{scene:'くるまやさんで、シエンタと おはなし。',who:'car',turns:[C("Hello! I'm Sienta. What color do you like?"),ME('I like (すきな いろ).','すきな いろを いおう。「アイ ライク ブルー」など',[['like',...COLW]]),C('Do you like blue?'),ME('Yes, I do.','すきなら「イエス アイ ドゥ」、ちがうなら「ノー アイ ドント」',[['yes','yeah','no','nope']]),C("I'm blue! Thank you!"),ME('Thank you!','「サンキュー！」',[['thank','thanks']])]}});
+rp:{scene:'くるまやさんで、シエンタと おはなし。',who:'car',turns:[C("Hello, Soma! I'm Sienta. What color do you like?"),ME('I like (すきな いろ).','すきな いろを いおう。「アイ ライク ブルー」など',[['like',...COLW]]),C('Do you like blue?'),ME('Yes, I do.','すきなら「イエス アイ ドゥ」、ちがうなら「ノー アイ ドント」',[['yes','yeah','no','nope']]),C("I'm blue! Thank you!"),ME('Thank you!','「サンキュー！」',[['thank','thanks']])]}});
 Object.assign(LES[4],{
 li:[{lines:[LI('p:9','What sport do you like?','どの スポーツが すき？'),LI('kid','I like soccer.','サッカーが すき。'),LI('p:9','I like baseball!','ぼくは やきゅうが すき！')],q:'ともだちが すきな スポーツは？',ch:[['soccer',1],['baseball',0],['tennis',0]]},
 {lines:[LI('p:5','What train do you like?','どの でんしゃが すき？'),LI('kid','I like the Hayabusa.','はやぶさが すき。'),LI('p:5','Me too!','ぼくも！')],q:'ともだちが すきな でんしゃは？',ch:[['v:Hayabusa',1],['train',0],['v:Komachi',0]]}],
-rp:{scene:'スタジアムで、しゅうとう せんしゅと おはなし。',who:'p:23',turns:[C('What sport do you like?'),ME('I like baseball.','すきな スポーツを いおう。',[['like','baseball','soccer','tennis','basketball','swimming']]),C('What team do you like?'),ME('I like the Hawks.','「アイ ライク ザ ホークス」',[['hawks','hawk','hox','hocks','fox','like']]),C('Me too! Who is your favorite player?'),ME('I like (せんしゅの なまえ).','すきな せんしゅの なまえを いおう。',[['like','favorite',...SURS]]),C('Great! See you!'),ME('See you!','「シー ユー！」',[['see','bye','goodbye']])]}});
+rp:{scene:'スタジアムで、しゅうとう せんしゅと おはなし。',who:'p:23',turns:[C('Hi, Soma! What sport do you like?'),ME('I like baseball.','すきな スポーツを いおう。',[['like','baseball','soccer','tennis','basketball','swimming']]),C('What team do you like?'),ME('I like the Hawks.','「アイ ライク ザ ホークス」',[['hawks','hawk','hox','hocks','fox','like']]),C('Me too! Who is your favorite player?'),ME('I like (せんしゅの なまえ).','すきな せんしゅの なまえを いおう。',[['like','favorite',...SURS]]),C('Great, Soma! See you!'),ME('See you!','「シー ユー！」',[['see','bye','goodbye']])]}});
 Object.assign(LES[5],{
 li:[{lines:[LI('kid',"What's this letter?",'この もじ なあに？'),LI('v:Hayabusa',"It's E. I'm E5!",'「イー」だよ。ぼくは E5けい！')],q:'はやぶさの もじは どれ？',ch:[['x:E',1],['x:A',0],['x:N',0]]},
 {lines:[LI('p:3',"Spell 'bus', please.",'「バス」の つづりを いって。'),LI('kid','B, U, S.','ビー、ユー、エス。')],q:'ともだちが いった つづりは？',ch:[['x:BUS',1],['x:BAT',0],['x:CAR',0]]}],
-rp:{scene:'えきで、ひたちと いっしょに もじを よもう。',who:'train',turns:[C("Hello! Look at the letters. What's this?",'x:JR'),ME('J, R.','「ジェー」「アール」',[LN.J.concat(['jr']),LN.R.concat(['jr'])]),C("What's the first letter of Hitachi?"),ME('H.','ひたちは H から はじまるよ。',[LN.H.concat(['eight'])]),C('Good! Say A, B, C!'),ME('A, B, C!','「エー、ビー、シー！」',[LN.A.concat(['abc']),LN.B.concat(['abc']),LN.C.concat(['abc'])]),C('Great! See you!'),ME('See you!','「シー ユー！」',[['see','bye']])]}});
+rp:{scene:'えきで、ひたちと いっしょに もじを よもう。',who:'train',turns:[C("Hello, Soma! Look at the letters. What's this?",'x:JR'),ME('J, R.','「ジェー」「アール」',[LN.J.concat(['jr']),LN.R.concat(['jr'])]),C("What's the first letter of Hitachi?"),ME('H.','ひたちは H から はじまるよ。',[LN.H.concat(['eight'])]),C('Good! Say A, B, C!'),ME('A, B, C!','「エー、ビー、シー！」',[LN.A.concat(['abc']),LN.B.concat(['abc']),LN.C.concat(['abc'])]),C('Great! See you!'),ME('See you!','「シー ユー！」',[['see','bye']])]}});
 Object.assign(LES[6],{
 li:[{lines:[LI('kid','This is for you.','これ、あなたに どうぞ。'),LI('p:9','Thank you! A star!','ありがとう！ ほしだ！')],q:'やなぎた せんしゅが もらったのは？',ch:[['s:star',1],['s:heart',0],['s:circle',0]]},
 {lines:[LI('p:5','What shape is this?','これは どんな かたち？'),LI('p:3',"It's a diamond! It's a baseball field.",'ダイヤモンドだよ！ やきゅうの グラウンドだね。')],q:'なんの かたち だった？',ch:[['s:diamond',1],['s:triangle',0],['s:square',0]]}],
-rp:{scene:'こんどう せんしゅに プレゼントを わたそう。',who:'p:3',turns:[C("Hello! What's that?"),ME('This is for you.','「ディス イズ フォー ユー」',[['this','for','you']]),C('Wow! A heart! Thank you.','s:heart'),ME("You're welcome.",'「ユア ウェルカム」は「どういたしまして」',[['welcome','your','you']]),C('What shape do you like?'),ME('I like (すきな かたち).','すきな かたちを いおう。',[['like',...SHAPES]]),C('Thank you! Bye!'),ME('Bye!','「バイ！」',[['bye','see','goodbye']])]}});
+rp:{scene:'こんどう せんしゅに プレゼントを わたそう。',who:'p:3',turns:[C("Hello, Soma! What's that?"),ME('This is for you.','「ディス イズ フォー ユー」',[['this','for','you']]),C('Wow! A heart! Thank you.','s:heart'),ME("You're welcome.",'「ユア ウェルカム」は「どういたしまして」',[['welcome','your','you']]),C('What shape do you like?'),ME('I like (すきな かたち).','すきな かたちを いおう。',[['like',...SHAPES]]),C('Thank you! Bye!'),ME('Bye!','「バイ！」',[['bye','see','goodbye']])]}});
 Object.assign(LES[7],{
 li:[{lines:[LI('kid',"What's this?",'これ なあに？'),LI('p:23','Hint, please.','ヒントを ちょうだい。'),LI('kid',"It's red. It has a ladder.",'あかくて、はしごが あるよ。'),LI('p:23',"It's a fire truck!",'しょうぼうしゃだ！')],q:'こたえは どれ？',ch:[['firetruck',1],['bus',0],['v:police car',0]]},
 {lines:[LI('p:90',"What's this? It's on the sea.",'これ なあに？ うみの うえに あるよ。'),LI('kid',"It's a ship!",'ふねだ！')],q:'こたえは どれ？',ch:[['ship',1],['plane',0],['helicopter',0]]}],
-rp:{scene:'クイズたいかい！ こくぼ かんとくが もんだいを だすよ。',who:'p:90',turns:[C("What's this?",'helicopter','0 16 56 42'),ME("It's a helicopter.",'そらを とぶ のりもの。「ヘリコプター」',[['helicopter','helicopters','copter']]),C('Now, you ask me!'),ME("What's this?",'「ワッツ ディス？」と きいてみよう。',[['what',"what's",'whats','this']]),C("It's a bus!",'bus'),ME("That's right!",'「ザッツ ライト！」は「せいかい！」',[['right','that','yes','correct']]),C('Thank you! Goodbye!'),ME('Goodbye!','「グッバイ！」',[['bye','goodbye','see']])]}});
+rp:{scene:'クイズたいかい！ こくぼ かんとくが もんだいを だすよ。',who:'p:90',turns:[C("Soma, what's this?",'helicopter','0 16 56 42'),ME("It's a helicopter.",'そらを とぶ のりもの。「ヘリコプター」',[['helicopter','helicopters','copter']]),C('Now, you ask me!'),ME("What's this?",'「ワッツ ディス？」と きいてみよう。',[['what',"what's",'whats','this']]),C("It's a bus!",'bus'),ME("That's right!",'「ザッツ ライト！」は「せいかい！」',[['right','that','yes','correct']]),C('Thank you! Goodbye!'),ME('Goodbye!','「グッバイ！」',[['bye','goodbye','see']])]}});
 Object.assign(LES[8],{
 li:[{lines:[LI('v:Komachi',"I'm red. I'm fast. Who am I?",'わたしは あか。はやいよ。だれでしょう？'),LI('kid',"You're Komachi!",'きみは こまちだ！'),LI('v:Komachi',"That's right!",'せいかい！')],q:'だれ だった？',ch:[['v:Komachi',1],['v:Hayabusa',0],['v:Doctor Yellow',0]]},
 {lines:[LI('p:9',"I'm a Hawks player. My number is nine. Who am I?",'ぼくは ホークスの せんしゅ。ばんごうは 9。だれでしょう？'),LI('kid',"You're Yanagita!",'やなぎた せんしゅだ！')],q:'だれ だった？',ch:[['p:9',1],['p:5',0],['p:3',0]]}],
-rp:{scene:'くらやみで、だれかが はなしかけて きたよ。',who:'v:Doctor Yellow',sil:1,turns:[C('Hello! Who are you?'),ME("I'm (なまえ).",'「アイム 〜」で じぶんの なまえを いおう。',[["i'm",'im','i am','name']]),C("I'm yellow. I check the rails. Who am I?"),ME("You're Doctor Yellow!",'きいろい しんかんせん。「ユーアー ドクター イエロー」',[['doctor','yellow']]),C("That's right! Thank you!"),ME("You're welcome!",'「ユア ウェルカム」',[['welcome','your','you']])]}});
+rp:{scene:'くらやみで、だれかが はなしかけて きたよ。',who:'v:Doctor Yellow',sil:1,turns:[C('Hello! Who are you?'),ME("I'm Soma.",'「アイム そうま」って いおう。',[["i'm",'im','i am','name','soma','sohma','sooma']]),C("I'm yellow. I check the rails. Who am I?"),ME("You're Doctor Yellow!",'きいろい しんかんせん。「ユーアー ドクター イエロー」',[['doctor','yellow']]),C("That's right! Thank you!"),ME("You're welcome!",'「ユア ウェルカム」',[['welcome','your','you']])]}});
 /* こえ（ひとごとに たかさ・はやさを かえる） */
 const SPK=k=>{if(k.startsWith('p:')){const p=pn(k.slice(2));const m=p&&p.pos==='manager';return{n:p?sja(p)+(m?' かんとく':' せんしゅ'):'せんしゅ',pi:m?.7:.9,r:.85,a:k}}if(k==='kid')return{n:'ともだち',pi:1.45,r:.9,a:'wave'};const v=k.startsWith('v:')?VEH.find(x=>x.en===k.slice(2)):k==='train'?VEH.find(x=>x.en==='Hitachi'):k==='car'?VEH.find(x=>x.en==='Sienta'):null;return{n:v?v.ja:'',pi:v&&v.en==='Doctor Yellow'?1.3:1.12,r:.88,a:k}};
 const clean=t=>t.replace(/\(.*?\)/g,'').replace(/\s+([.!?])/g,'$1').trim();
@@ -917,7 +917,7 @@ const bub=(x,k)=>x.c!=null?`<div class="cb"><div class="av${R.sil?' sil':''}">${
 const prompt=x=>{const lv=S.rl||0,tr=L.ro.tr;const en=lv===0||tr>=2,jp=lv<=1||tr>=1;return `${en?`<span class="en">${esc(x.me)}</span>`:''}${jp?`<small>${esc(x.j)}</small>`:''}${!en&&!jp?'<span class="en">？</span>':''}`};
 const draw=()=>{const x=T[L.ro.i],my=!!(x&&x.me!=null);$('lb').innerHTML=`<div class="two"><div class="col rleft"><div class="bub"><div class="who">ばめん</div>${esc(R.scene)}</div><div class="chips" id="rlv">${lvTxt.map((t,i)=>`<button class="chip" data-lv="${i}" aria-pressed="${(S.rl||0)===i}">${t}</button>`).join('')}</div><div class="pic rav${R.sil?' sil':''}">${pic(me.a)}<div class="j">${esc(me.n)}</div></div><div class="msg" id="lMsg" aria-live="polite">${my?'':'<span class="wait">きいてね…</span>'}</div>${my?`<div class="microw">${MICB}<div class="kbtn"><button class="big alt" data-act="omodel">おてほん</button><button class="chip" data-act="ohint">ヒント</button><button class="chip" data-act="opass">いえた！</button></div></div><div class="heardt" id="lHeard">${Rec?'':NOMIC}</div>`:''}</div><div class="col chat" id="chat">${T.slice(0,L.ro.i+1).map((y,k)=>bub(y,k)).join('')}</div></div>`;const c=$('chat');c.scrollTop=c.scrollHeight};
 const step=()=>{if(!L||!L.ro)return;if(L.ro.i>=T.length){const p=LP(L.d);p.ro=Math.max(p.ro||0,L.ro.ok);save();cele('Great talk!');setTimeout(stepDone,1500);return}const x=T[L.ro.i];L.ro.tr=0;L.ro.lock=false;draw();if(x.c!=null){let done=false;const adv=()=>{if(done)return;done=true;if(L&&L.ro&&T[L.ro.i]===x){L.ro.i++;step()}};talk([{w:R.who,t:x.c}],1,null,()=>setTimeout(adv,300));setTimeout(adv,2500+clean(x.c).length*110)}};
-const good=got=>{if(L.ro.lock)return;L.ro.lock=true;const x=T[L.ro.i];if(L.ro.tr===0)L.ro.ok++;x.got=got&&!/\(/.test(x.me)?null:got;fx(1);$('lMsg').textContent=L.ro.tr===0?'ばっちり！':'できた！';$('lMsg').className='msg good';setTimeout(()=>{L.ro.i++;step()},900)};
+const good=got=>{if(L.ro.lock)return;L.ro.lock=true;const x=T[L.ro.i];if(L.ro.tr===0)L.ro.ok++;x.got=got&&!/\(/.test(x.me)?null:got;fx(1);$('lMsg').textContent=L.ro.tr===0?'ばっちり、そうま！':'できた！';$('lMsg').className='msg good';setTimeout(()=>{L.ro.i++;step()},900)};
 L.omodel=()=>say(clean(T[L.ro.i].me)||'',.75);
 L.ohint=()=>{if(L.ro.tr<1){L.ro.tr=1;draw()}const x=T[L.ro.i];seq([{t:x.j,l:'ja'}])};
 L.opass=()=>good(null);
@@ -944,7 +944,7 @@ const lHead=()=>{const d=L.d,st=stepsOf(d),p=LP(d);return `<div class="khead"><b
 const nextBar=t=>`<div class="nextbar"><button class="big" data-act="next" id="lNext">${t||'つぎへ すすむ'}</button></div>`;
 const renderStep=()=>{L.h=null;L.next=null;L.heard=null;$('lesson').innerHTML=lHead();({cards:stCards,quiz:stQuiz,spell:stSpell,phrase:stPhrase,speak:stSpeak,kaiwa:stKaiwa,listen:stListen,repeat:stRepeat,role:stRole})[stepsOf(L.d)[L.si]]()};
 const stepDone=()=>{const d=L.d,st=stepsOf(d),s=st[L.si],p=LP(d);if(!p.s.includes(s))p.s.push(s);save();if(L.si<st.length-1){L.si++;renderStep()}else dayClear()};
-const dayClear=()=>{const d=L.d,p=LP(d);p.c=true;save();cele(`Day ${d+1} clear!`);seq([{t:`Day ${d+1} clear! Great job!`,l:'en'}]);$('lesson').innerHTML=`<div class="res"><b style="font-size:32px">Day${d+1} クリア！</b><div class="stars">${'★'.repeat(p.st||0)}${'☆'.repeat(5-(p.st||0))}</div><p>かいわで ヒントなしに せいかいした かずが ほしに なるよ。</p><div class="kbtn" style="justify-content:center">${d+1<LES.length?`<button class="big" data-act="nextday">Day${d+2} へ すすむ</button>`:'<b>Let\'s Try! 1 を ぜんぶ クリア！</b>'}<button class="chip" data-act="back">せんろへ もどる</button></div></div>`};
+const dayClear=()=>{const d=L.d,p=LP(d);p.c=true;save();cele(`Day ${d+1} clear!`);seq([{t:`Day ${d+1} clear! Great job, Soma!`,l:'en'}]);$('lesson').innerHTML=`<div class="res"><b style="font-size:32px">そうま、Day${d+1} クリア！</b><div class="stars">${'★'.repeat(p.st||0)}${'☆'.repeat(5-(p.st||0))}</div><p>かいわで ヒントなしに せいかいした かずが ほしに なるよ。</p><div class="kbtn" style="justify-content:center">${d+1<LES.length?`<button class="big" data-act="nextday">Day${d+2} へ すすむ</button>`:'<b>Let\'s Try! 1 を ぜんぶ クリア！</b>'}<button class="chip" data-act="back">せんろへ もどる</button></div></div>`};
 /* 1. カード */
 const stCards=()=>{const D=LES[L.d],ws=D.w,per=10,np=Math.ceil(ws.length/per);L.seen=new Set();L.pg=0;
 const draw=()=>{const sl=ws.slice(L.pg*per,(L.pg+1)*per);$('lb').innerHTML=`<div class="fitcol"><p class="how">カードを タップして、まねして いおう（<b id="lCnt">${L.seen.size}</b> / ${ws.length}）</p><div class="cards fitc">${sl.map((w,k)=>{const i=L.pg*per+k;return `<button class="card${L.seen.has(String(i))?' heard':''}" data-i="${i}">${wPic(D.cg?{...w,a:D.cg(w)||w.a}:w)}<div class="w">${w.w}</div><div class="k">${w.k}</div><div class="j">${w.j}</div></button>`}).join('')}</div><div class="nextbar">${np>1?`<button class="chip" data-act="cprev"${L.pg?'':' disabled'}>← まえ</button><span class="cnt">${L.pg+1} / ${np}</span><button class="chip" data-act="cnext"${L.pg<np-1?'':' disabled'}>つぎ →</button>`:''}<button class="big${L.seen.size===ws.length?' pulse':''}" data-act="next" id="lNext">つぎへ すすむ</button></div></div>`};
@@ -977,7 +977,7 @@ const stKaiwa=()=>{const D=LES[L.d],kn=D.kg?(D.kn||2):0,keep=shuf(D.k.map((_,i)=
 const draw=()=>{const K=L.k,q=qs[K.i];$('lb').innerHTML=`<div class="kd">${qs.map((_,i)=>`<i class="${i<K.i?'on':i===K.i?'now':''}"></i>`).join('')}</div><div class="kgrid"><div class="pic${q.sil&&!K.rev?' sil':''}">${pic(q.p,K.rev?null:q.zoom)}</div><div><div class="bub"><div class="who">せんせい</div><div>${q.ja}</div><div class="bq">${q.q}</div></div>${K.tr>=1?`<div class="bub hint"><div class="who">ヒント</div>${q.h}</div>`:''}${K.tr>=2?`<div class="bub model"><div class="who">おてほん（まねしてね）</div><b>${q.a}</b></div>`:''}<div class="msg" id="lMsg" aria-live="polite"></div><div class="microw">${MICB}<div class="kbtn"><button class="big alt" data-act="krep">もういちど きく</button><button class="chip" data-act="khint">ヒント</button><button class="chip" data-act="kpass">いえた！</button></div></div><div class="heardt" id="lHeard">${Rec?'':NOMIC}</div></div></div>`};
 const ask=()=>{const q=qs[L.k.i];seq([{t:q.ja,l:'ja'},{t:q.q,l:'en'}])};
 const next=()=>{const K=L.k;K.i++;if(K.i>=qs.length){const p=LP(L.d);p.st=Math.max(p.st||0,K.ok);save();stepDone()}else{K.tr=0;K.rev=false;K.lock=false;draw();ask()}};
-const good=()=>{const K=L.k;if(K.lock)return;K.lock=true;if(K.tr===0)K.ok++;K.rev=true;draw();fx(1);$('lMsg').textContent=K.tr===0?'せいかい！ すごい！':'できた！ よく がんばったね';$('lMsg').className='msg good';seq([{t:'Great!',l:'en'},{t:qs[K.i].a.replace(/\(.*?\)/,''),l:'en'}]);setTimeout(next,2700)};
+const good=()=>{const K=L.k;if(K.lock)return;K.lock=true;if(K.tr===0)K.ok++;K.rev=true;draw();fx(1);$('lMsg').textContent=K.tr===0?'せいかい！ すごいね、そうま！':'できた！ よく がんばったね、そうま';$('lMsg').className='msg good';seq([{t:'Great job, Soma!',l:'en'},{t:qs[K.i].a.replace(/\(.*?\)/,''),l:'en'}]);setTimeout(next,2700)};
 const bad=()=>{const K=L.k,q=qs[K.i];if(K.lock)return;K.tr++;fx(0);if(K.tr===1){draw();$('lMsg').textContent='おしい！ ヒントを きいてね';seq([{t:'おしい！ ヒントだよ。'+q.h,l:'ja'},{t:q.q,l:'en'}])}else if(K.tr===2){draw();$('lMsg').textContent='おてほんを まねして いってみよう';seq([{t:'まねして いってみよう。',l:'ja'},{t:q.a.replace(/\(.*?\)/,''),l:'en',r:.7}])}else{K.lock=true;$('lMsg').textContent='よく がんばったね！ つぎへ いこう';seq([{t:'Good try!',l:'en'}]);setTimeout(next,2200)}};
 L.krep=()=>seq([{t:qs[L.k.i].q,l:'en',r:.75}]);
 L.khint=()=>{const q=qs[L.k.i];if(L.k.tr===0){L.k.tr=1;draw()}seq([{t:q.h,l:'ja'},{t:q.q,l:'en'}])};
