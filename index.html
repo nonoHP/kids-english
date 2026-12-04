@@ -33,13 +33,13 @@ h1 small{display:block;font-size:16px;font-weight:500;letter-spacing:0;margin-to
 .scene .gr{fill:var(--bg)}.scene .g2{fill:var(--g2)}
 .runner{animation:run 16s linear infinite}
 @keyframes run{from{transform:translateX(-560px)}to{transform:translateX(1300px)}}
-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:16px max(4vw,16px) 0;max-width:1240px;margin:0 auto}
-nav button{border:0;border-radius:12px 12px 0 0;padding:12px 6px 10px;background:color-mix(in srgb,var(--panel) 30%,transparent);color:#fff;font-weight:800;font-size:17px;line-height:1.2}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px;padding:16px max(4vw,16px) 12px;max-width:1240px;margin:0 auto}
+nav button{border:0;border-radius:12px;padding:12px 6px 10px;background:color-mix(in srgb,var(--panel) 30%,transparent);color:#fff;font-weight:800;font-size:17px;line-height:1.2}
 nav button .en{display:block;font-size:14px;font-weight:500;opacity:.85}
 nav button[aria-selected=true]{background:var(--panel);color:var(--ink)}
 main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px}
-.pane{background:var(--panel);border-radius:0 0 18px 18px;padding:clamp(16px,3vw,32px);min-height:420px}
-.pane[hidden]{display:none}
+.pane{background:var(--panel);border-radius:18px;padding:clamp(16px,3vw,32px);min-height:420px}
+[hidden]{display:none!important}
 .pane h2{margin:0 0 4px;font-size:26px;line-height:1.2}
 .pane p.how{margin:0 0 18px;color:var(--sub)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
@@ -113,11 +113,33 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px}
 .heardt{font-size:16px;color:var(--sub);min-height:26px}
 .heardt b{font-family:Fredoka,sans-serif;font-size:20px;color:var(--ink)}
 .microw{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.zc .zn{font-size:16px;font-weight:800;line-height:1.3}
+.zc .ze{font:700 18px/1.2 Fredoka,sans-serif}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.day{border:3px solid var(--line);background:var(--tile);border-radius:18px;padding:14px 12px;text-align:left;display:grid;gap:4px;min-height:120px}
+.day b{font:700 32px/1 Fredoka,sans-serif;color:var(--blue)}
+.day .st{font-size:15px;color:#c99a00;letter-spacing:.05em}
+.day.clr{border-color:#2fa65a}
+.day:disabled{opacity:.45;cursor:default}
+.khead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:14px}
+.khead b{font-size:22px}
+.kd i{display:inline-block;width:14px;height:14px;border-radius:50%;background:color-mix(in srgb,var(--ink) 18%,transparent);margin-right:5px}
+.kd i.on{background:#2fa65a}.kd i.now{background:var(--yel)}
+.kgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+.bub{background:color-mix(in srgb,var(--sky) 35%,var(--tile));border-radius:16px;padding:12px 16px;margin-bottom:10px}
+.bub .who{font-size:13px;color:var(--sub)}
+.bub .bq{font:700 clamp(26px,4vw,34px)/1.15 Fredoka,sans-serif;margin-top:4px}
+.bub.hint{background:color-mix(in srgb,var(--yel) 35%,var(--tile))}
+.bub.model{background:color-mix(in srgb,#2fa65a 22%,var(--tile))}
+.bub.model b{font:700 26px/1.2 Fredoka,sans-serif}
+.kbtn{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.res{text-align:center;padding:20px 0}
+.res .stars{font-size:44px;color:#c99a00;letter-spacing:.1em}
 .note{color:#fff;font-size:14px;margin:14px 0 0}
 .cele{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5}
 .cele div{font:700 clamp(48px,11vw,110px)/1 Fredoka,sans-serif;color:var(--yel);-webkit-text-stroke:3px #1d2a22;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .cele.on div{transform:scale(1)}
-@media(max-width:700px){.speak{grid-template-columns:minmax(0,1fr)}.quiz,.spell{grid-template-columns:minmax(0,1fr)}.board div{min-width:62px;padding:4px 8px}.board b{font-size:22px}nav{gap:6px}nav button{font-size:15px}.pic{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:10px;text-align:left}}
+@media(max-width:700px){.kgrid{grid-template-columns:minmax(0,1fr)}.speak{grid-template-columns:minmax(0,1fr)}.quiz,.spell{grid-template-columns:minmax(0,1fr)}.board div{min-width:62px;padding:4px 8px}.board b{font-size:22px}nav{gap:6px}nav button{font-size:15px}.pic{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:10px;text-align:left}}
 @media(max-width:420px){nav button .en{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{width:48px;height:48px;font-size:26px}}
 @media(prefers-reduced-motion:reduce){.mic.on{animation:none}.runner{animation:none;transform:translateX(380px)}.trainrow,.dia .runner2,.cele div{transition:none}}
 </style>
@@ -139,6 +161,8 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px}
   <button role="tab" id="t-spell" aria-selected="false" data-p="spell">スペル<span class="en">Spell</span></button>
   <button role="tab" id="t-talk" aria-selected="false" data-p="talk">ことば<span class="en">Talk</span></button>
   <button role="tab" id="t-speak" aria-selected="false" data-p="speak">はなす<span class="en">Speak</span></button>
+  <button role="tab" id="t-kaiwa" aria-selected="false" data-p="kaiwa">かいわ<span class="en">Lesson</span></button>
+  <button role="tab" id="t-zukan" aria-selected="false" data-p="zukan">ずかん<span class="en">Book</span></button>
 </nav>
 <main>
   <section class="pane" id="p-cards">
@@ -213,6 +237,24 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px}
       </div>
     </div>
   </section>
+  <section class="pane" id="p-kaiwa" hidden>
+    <h2>かいわで まなぼう</h2>
+    <p class="how">にほんごで せつめい → えいごで しつもん → マイクで こたえよう。むずかしい ときは にほんごの ヒントが でるよ。おうちの人が「いえた！」を おしても すすめるよ。</p>
+    <div class="days" id="kDays"></div>
+    <div id="kLesson" hidden></div>
+  </section>
+  <section class="pane" id="p-zukan" hidden>
+    <h2>のりもの ずかん</h2>
+    <p class="how"><span id="zCount"></span>。タップすると えいごで しょうかい するよ。えは じつぶつに にせて かいたよ。いろは じっさいに ある いろの 1つ。</p>
+    <div class="chips" id="zf">
+      <button class="chip" aria-pressed="true" data-z="all">ぜんぶ</button>
+      <button class="chip" aria-pressed="false" data-z="c">くるま</button>
+      <button class="chip" aria-pressed="false" data-z="w">はたらく くるま</button>
+      <button class="chip" aria-pressed="false" data-z="l">とっきゅう</button>
+      <button class="chip" aria-pressed="false" data-z="s">しんかんせん</button>
+    </div>
+    <div class="cards" id="zk"></div>
+  </section>
   <p class="note" id="vNote">こえは このきかいの よみあげきのうを つかいます。おとが でないときは、おとの おおきさを たしかめてね。</p>
 </main>
 <div class="cele" id="cele"><div class="en" id="celeT">Home run!</div></div>
@@ -240,7 +282,148 @@ base:`<ellipse cx="60" cy="58" rx="56" ry="24" fill="#d9894a"/><ellipse cx="60" 
 helmet:SH(82,44)+`<path d="M22 64Q18 24 58 22Q94 22 98 56L112 60Q114 66 106 66H22Z" fill="#e0302a"/><path d="M30 60Q30 78 46 80Q60 78 60 62Z" fill="#b8241f"/><circle cx="45" cy="69" r="3" fill="#6d1411"/><path d="M36 34Q50 26 66 28" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" fill="none"/>`,
 trophy:SH(80,26)+`<path d="M38 20Q22 20 24 32Q26 42 40 44M82 20Q98 20 96 32Q94 42 80 44" stroke="#f2b705" stroke-width="5" fill="none"/><path d="M38 12H82V30Q82 54 60 56Q38 54 38 30Z" fill="#f2b705"/><path d="M60 56Q82 54 82 30V12H74V30Q74 50 60 56Z" fill="#d99a00"/><rect x="55" y="56" width="10" height="10" fill="#d99a00"/><rect x="42" y="66" width="36" height="12" rx="2" fill="#7a4a22"/><path d="M46 18V34" stroke="#fff6c4" stroke-width="4" stroke-linecap="round"/>`
 };
-const svg=k=>`<svg viewBox="0 0 120 90" aria-hidden="true">${ART[k]}</svg>`;
+let UID=0;
+const uniq=s=>s.split('__U__').join('u'+(++UID));
+const svg=k=>`<svg viewBox="0 0 120 90" aria-hidden="true">${uniq(ART[k])}</svg>`;
+/* じつぶつの のりもの：くるまの かたち（よこから） */
+const CS={
+sienta:{d:'M10 64V48Q10 38 20 34L34 24Q38 20 46 20H92Q104 20 108 32L112 46Q114 52 112 64Z',g:'M40 25H64V40H30Z M68 25H92Q100 25 103 34L105 40H68Z',w:[30,92],r:10,sp:24},
+minivan:{d:'M8 64V46Q9 36 20 32L36 22H94Q104 22 107 34L111 46Q113 50 113 56V64Z',g:'M38 26H66V40H28Z M70 26H92Q98 26 100 34L102 40H70Z',w:[30,92],r:10,sp:25},
+kei:{d:'M18 66V28Q18 18 28 18H90Q98 18 100 28L106 46Q108 50 108 58V66Z',g:'M24 24H58V40H24Z M62 24H92Q96 24 98 32L100 40H62Z',w:[34,90],r:10,sp:23},
+hatch:{d:'M10 64Q10 52 20 48L34 46Q44 30 60 30H80Q92 30 98 44L108 48Q112 52 112 64Z',g:'M42 44Q50 34 60 34H68V44Z M72 34H80Q90 34 94 44H72Z',w:[32,90],r:10,sp:38},
+sedan:{d:'M6 62Q6 52 16 50L34 47Q46 34 58 34H76Q88 34 96 46L108 49Q114 52 114 62Z',g:'M40 46Q50 38 58 38H66V46Z M70 38H76Q86 38 91 46H70Z',w:[30,92],r:10,sp:40},
+suv:{d:'M8 64V48Q8 40 18 38L32 36L40 24H92Q100 24 103 34L108 40Q112 44 112 54V64Z',g:'M42 28H66V38H34Z M70 28H90Q96 28 99 36L100 38H70Z',w:[30,92],r:11,sp:27},
+jeep:{d:'M14 66V36Q14 26 24 26H86Q94 26 96 34L98 40H104Q108 40 108 48V66Z',g:'M22 30H52V42H22Z M56 30H86Q90 30 91 36L92 42H56Z',w:[34,88],r:12,sp:29},
+sports:{d:'M4 62Q4 54 14 52L42 48Q56 36 72 36H80Q92 38 102 48L112 52Q116 56 114 62Z',g:'M50 48Q60 40 72 40H76V48Z M80 40Q90 41 96 48H80Z',w:[28,94],r:9,sp:42},
+van:{d:'M8 66V26Q8 18 16 18H96Q106 18 108 30L111 46V66Z',g:'M14 24H44V38H14Z M48 24H76V38H48Z M80 24H96Q102 24 104 32L105 38H80Z',w:[28,92],r:10,sp:22},
+packer:{d:'M8 66V30Q8 24 14 24H76V66Z M78 34H98L110 48V66H78Z',g:'M82 38H96L104 48H82Z',w:[26,94],r:10,sp:24}};
+/* でんしゃの はなの かたち */
+const TN={
+long:{d:'M2 34H50Q98 36 116 60Q117 66 110 66H2Z',c:'M58 37Q80 39 92 48H62Z',n:50},
+mid:{d:'M2 34H60Q100 36 114 58Q116 66 108 66H2Z',c:'M66 37Q88 39 98 48H70Z',n:60},
+duck:{d:'M2 34H60Q84 35 96 48Q110 54 116 60Q117 66 110 66H2Z',c:'M64 37Q82 38 90 47H68Z',n:60},
+round:{d:'M2 34H78Q104 36 110 54L113 66H2Z',c:'M84 38Q100 40 104 50H86Z',n:78},
+flat:{d:'M2 34H96Q106 34 108 44L112 66H2Z',c:'M96 38Q103 38 105 46L106 50H96Z',n:92},
+bullet:{d:'M2 36H66Q104 38 114 60Q115 66 108 66H2Z',c:'M70 40Q88 41 96 50H74Z',n:64}};
+const lum=h=>{const n=parseInt(h.slice(1),16);return((n>>16&255)*.299+(n>>8&255)*.587+(n&255)*.114)/255};
+const carArt=v=>{const s=CS[v.shape],id='cp'+v.id+'__U__',sp=v.x==='police'?50:s.sp,dk=lum(v.c1)<.35;
+const x1=v.x==='amb'?'<rect y="46" width="120" height="5" fill="#e0302a"/>':v.x==='fire'?'<rect y="48" width="120" height="4" fill="#fff"/>':v.x==='post'?'<text x="30" y="58" font-size="16" fill="#fff" font-family="sans-serif" font-weight="700">〒</text>':'';
+const x2=v.x==='police'?'<rect x="54" y="28" width="24" height="6" rx="2" fill="#e0302a"/>':v.x==='amb'||v.x==='fire'?'<rect x="80" y="12" width="14" height="6" rx="2" fill="#e0302a"/>':v.x==='taxi'?'<rect x="62" y="14" width="16" height="8" rx="2" fill="#f2c200"/>':'';
+return SH(80,48)+`<defs><clipPath id="${id}"><path d="${s.d}"/></clipPath></defs>${x2}<g clip-path="url(#${id})"><rect width="120" height="90" fill="${v.c1}"/>${v.c2?`<rect width="120" height="${sp}" fill="${v.c2}"/>`:''}${x1}<path d="${s.g}" fill="${dk?'#8fa8b8':'#bfe0f0'}" stroke="#1d2a33" stroke-opacity=".45" stroke-width="1.5"/><rect y="57" width="120" height="9" fill="#000" opacity=".22"/><rect x="106" y="48" width="8" height="4" fill="#ffe9a0"/><rect y="${sp+3}" width="120" height="2" fill="#fff" opacity=".3"/></g>${W(s.w[0],65,s.r)}${W(s.w[1],65,s.r)}`};
+const trainArt=v=>{const s=TN[v.shape],id='tp'+v.id+'__U__';let w='';for(let x=8;x<s.n-6;x+=11)w+=`<rect x="${x}" y="40" width="7" height="7" rx="1.5" fill="${v.win?'#5d6f82':'#2a3b4f'}"/>`;
+return `<rect x="0" y="73" width="120" height="3" fill="#7a6a5a"/><defs><clipPath id="${id}"><path d="${s.d}"/></clipPath></defs><g clip-path="url(#${id})"><rect width="120" height="90" fill="${v.c1}"/>${v.c2!==v.c1?`<rect width="120" height="47" fill="${v.c2}"/>`:''}${v.bot?`<rect y="56" width="120" height="12" fill="${v.bot}"/>`:''}${v.win?`<rect y="38" width="${s.n+2}" height="11" fill="${v.win}"/>`:''}${w}<rect y="51" width="120" height="4" fill="${v.st}"/><path d="${s.c}" fill="#1f2b38"/><rect y="35" width="120" height="2" fill="#fff" opacity=".35"/></g><path d="${s.d}" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1.2"/>${[14,26,s.n-12,s.n].map(x=>W(x,69,4)).join('')}`};
+/* しゅるい, なまえ, えいご, うんてん・メーカー, かたち, いろ1, いろ2, … */
+const VRAW=[
+['s','はやぶさ','Hayabusa','E5系・JR東日本','long','#f2f4f0','#00a06b','#e8559a'],
+['s','はやぶさ（H5）','Hayabusa','H5系・JR北海道','long','#f2f4f0','#00a06b','#9b6bc2'],
+['s','こまち','Komachi','E6系・JR東日本','long','#f2f4f0','#c4122f','#b9bfc6'],
+['s','かがやき','Kagayaki','E7系・JR東日本','mid','#f3efe4','#2d6bb4','#b5713a'],
+['s','はくたか','Hakutaka','W7系・JR西日本','mid','#f3efe4','#2d6bb4','#b5713a'],
+['s','やまびこ','Yamabiko','E2系・JR東日本','mid','#f4f5f7','#f4f5f7','#e0457b','#1f3f8f'],
+['s','のぞみ','Nozomi','N700S・JR東海','duck','#f6f7f9','#f6f7f9','#1d4fa3'],
+['s','ひかり','Hikari','N700A・JR東海','duck','#f6f7f9','#f6f7f9','#1d4fa3'],
+['s','さくら','Sakura','N700系・JR九州','duck','#e6eef0','#e6eef0','#2a3f6e'],
+['s','みずほ','Mizuho','N700系・JR九州','duck','#e6eef0','#e6eef0','#2a3f6e'],
+['s','かもめ','Kamome','N700S・西九州新幹線','duck','#f6f7f9','#f6f7f9','#c8102e'],
+['s','つばめ','Tsubame','800系・JR九州','mid','#f5f5f2','#f5f5f2','#c8102e'],
+['s','ドクターイエロー','Doctor Yellow','923形・JR東海','duck','#ffd400','#ffd400','#1d4fa3'],
+['s','0けい','Series Zero','0系・国鉄','bullet','#f3f1ea','#f3f1ea','#1d4fa3','#1d4fa3','#1d4fa3'],
+['s','こだま（500けい）','Kodama','500系・JR西日本','long','#b7bec8','#b7bec8','#1d3d7a'],
+['l','ひたち','Hitachi','E657系・JR東日本','round','#f4f4f4','#f4f4f4','#b8336a',null,'#1f1f1f'],
+['l','ときわ','Tokiwa','E657系・JR東日本','round','#f4f4f4','#f4f4f4','#b8336a',null,'#1f1f1f'],
+['l','あずさ','Azusa','E353系・JR東日本','round','#f4f4f4','#f4f4f4','#5b2a86'],
+['l','かいじ','Kaiji','E353系・JR東日本','round','#f4f4f4','#f4f4f4','#5b2a86'],
+['l','なりたエクスプレス','Narita Express','E259系・JR東日本','flat','#f4f4f4','#c8102e','#1a1a1a',null,'#1a1a1a'],
+['l','サフィールおどりこ','Saphir Odoriko','E261系・JR東日本','round','#1e3f86','#1e3f86','#c9a64a'],
+['l','おどりこ','Odoriko','E257系・JR東日本','round','#f4f4f4','#f4f4f4','#1f7fc3'],
+['l','なごみ','Nagomi','E655系・JR東日本','flat','#3a2d3b','#3a2d3b','#c9a64a'],
+['l','しきしま','Shiki-shima','E001形・JR東日本','long','#d7d3c8','#d7d3c8','#c9a64a'],
+['l','サンダーバード','Thunderbird','683系・JR西日本','round','#f4f4f4','#f4f4f4','#2b5aa6'],
+['l','サンライズ','Sunrise Express','285系・JR西日本','flat','#d9c9a8','#d9c9a8','#c9a64a','#8b2332'],
+['l','みずかぜ','Mizukaze','87系・JR西日本','flat','#1d4d3a','#1d4d3a','#c9a64a'],
+['l','やくも','Yakumo','273系・JR西日本','round','#a96f4a','#a96f4a','#e8dccb'],
+['l','しなの','Shinano','383系・JR東海','round','#c9ced4','#c9ced4','#e46c1c'],
+['l','ソニック','Sonic','883系・JR九州','flat','#1f4fa3','#1f4fa3','#d8dde3'],
+['l','しろい かもめ','White Kamome','885系・JR九州','round','#f6f6f4','#f6f6f4','#f2c200'],
+['l','787けい','Series 787','787系・JR九州','round','#4a4f55','#4a4f55','#c9a64a'],
+['l','ゆふいんのもり','Yufuin no Mori','キハ71系・JR九州','round','#1d6b3b','#1d6b3b','#c9a64a'],
+['l','ななつぼし','Seven Stars','77系・JR九州','flat','#5c1a1b','#5c1a1b','#c9a64a'],
+['l','36ぷらす3','Thirty-six plus three','787系・JR九州','flat','#1a1a1a','#1a1a1a','#c9a64a'],
+['l','あるれっしゃ','Aru Ressha','キハ47・JR九州','flat','#c9a64a','#c9a64a','#1a1a1a'],
+['l','ロマンスカー GSE','Romancecar GSE','70000形・小田急','long','#e05a1f','#e05a1f','#9e2a12'],
+['l','ロマンスカー MSE','Romancecar MSE','60000形・小田急','long','#1f5fbf','#1f5fbf','#e05a1f'],
+['l','ひのとり','Hinotori','80000系・近鉄','long','#9e1b23','#9e1b23','#c9a64a'],
+['l','ラビュー','Laview','001系・西武','round','#c5ccd2','#c5ccd2','#c5ccd2'],
+['l','スカイライナー','Skyliner','AE形・京成','long','#f4f4f4','#1b3d7a','#1b3d7a'],
+['l','ラピート','Rapi:t','50000系・南海','flat','#1d3a7f','#1d3a7f','#c9a64a'],
+['l','ミュースカイ','mu-SKY','2000系・名鉄','round','#f4f4f4','#f4f4f4','#1f63b5'],
+['c','シエンタ','Sienta','Toyota','sienta','#6d8aa3'],
+['c','プリウス','Prius','Toyota','sedan','#d8382f'],
+['c','アクア','Aqua','Toyota','hatch','#3b8fb0'],
+['c','ヤリス','Yaris','Toyota','hatch','#e2b81b'],
+['c','ヤリスクロス','Yaris Cross','Toyota','suv','#7aa0b5','#1a1a1a'],
+['c','カローラ','Corolla','Toyota','sedan','#c8cfd6'],
+['c','クラウン','Crown','Toyota','sedan','#1c2a44'],
+['c','アルファード','Alphard','Toyota','minivan','#f2f2f0'],
+['c','ヴェルファイア','Vellfire','Toyota','minivan','#16181c'],
+['c','ノア','Noah','Toyota','minivan','#f2f2f0'],
+['c','ヴォクシー','Voxy','Toyota','minivan','#2b2e33'],
+['c','ハイエース','Hiace','Toyota','van','#f2f2f0'],
+['c','ランドクルーザー','Land Cruiser','Toyota','suv','#cfc3a8'],
+['c','RAV4','RAV4','Toyota','suv','#5b6e55'],
+['c','ハリアー','Harrier','Toyota','suv','#3d3f44'],
+['c','GR86','GR86','Toyota','sports','#d8382f'],
+['c','スープラ','Supra','Toyota','sports','#f0b915'],
+['c','センチュリー','Century','Toyota','sedan','#121212'],
+['c','ルーミー','Roomy','Toyota','kei','#e9e1d3'],
+['c','ジャパンタクシー','JPN TAXI','Toyota','minivan','#1f2a4a',null,'taxi'],
+['c','N-BOX','N-BOX','Honda','kei','#f4f1ea','#6b4a35'],
+['c','フリード','Freed','Honda','minivan','#7d8f74'],
+['c','フィット','Fit','Honda','hatch','#bcd3df'],
+['c','ステップワゴン','Step WGN','Honda','minivan','#f2f2f0'],
+['c','ヴェゼル','Vezel','Honda','suv','#5d7586'],
+['c','シビック','Civic','Honda','sedan','#1f5fbf'],
+['c','N-ONE','N-ONE','Honda','hatch','#e2b81b','#f4f4f4'],
+['c','NSX','NSX','Honda','sports','#d8382f'],
+['c','セレナ','Serena','Nissan','minivan','#f2f2f0'],
+['c','ノート','Note','Nissan','hatch','#3a6b9f'],
+['c','リーフ','Leaf','Nissan','hatch','#2a6fb4'],
+['c','GT-R','GT-R','Nissan','sports','#d0d4d8'],
+['c','フェアレディZ','Fairlady Z','Nissan','sports','#f2c01a'],
+['c','サクラ','Sakura','Nissan','hatch','#e9c2bd','#3a3a3a'],
+['c','エクストレイル','X-Trail','Nissan','suv','#3d4f5e'],
+['c','CX-5','CX-5','Mazda','suv','#9b1b24'],
+['c','ロードスター','Roadster','Mazda','sports','#9b1b24'],
+['c','MAZDA3','Mazda Three','Mazda','hatch','#9aa1a8'],
+['c','CX-60','CX-60','Mazda','suv','#2f3e52'],
+['c','フォレスター','Forester','Subaru','suv','#2f5f8f'],
+['c','レヴォーグ','Levorg','Subaru','sedan','#2d4f8a'],
+['c','インプレッサ','Impreza','Subaru','hatch','#e8e9eb'],
+['c','ジムニー','Jimny','Suzuki','jeep','#7c8a5a'],
+['c','ハスラー','Hustler','Suzuki','jeep','#f39a1f','#f4f4f4'],
+['c','スペーシア','Spacia','Suzuki','kei','#d9e9e4'],
+['c','スイフト','Swift','Suzuki','hatch','#e04a2a'],
+['c','アルト','Alto','Suzuki','hatch','#f2f2f0'],
+['c','タント','Tanto','Daihatsu','kei','#c3d6c9'],
+['c','タフト','Taft','Daihatsu','jeep','#4e6e86'],
+['c','ムーヴ キャンバス','Move Canbus','Daihatsu','kei','#f3c8c8','#f4f4f4'],
+['c','デリカD:5','Delica D Five','Mitsubishi','minivan','#2b2d30'],
+['c','デリカミニ','Delica Mini','Mitsubishi','kei','#c9b27a','#1a1a1a'],
+['c','アウトランダー','Outlander','Mitsubishi','suv','#7a1f2a'],
+['w','パトカー','police car','トヨタ クラウン','sedan','#161616','#f4f4f4','police'],
+['w','きゅうきゅうしゃ','ambulance','トヨタ ハイメディック','van','#f4f4f4',null,'amb'],
+['w','しょうぼうしゃ','fire engine','ポンプ車','van','#d8281e',null,'fire'],
+['w','ゆうびんしゃ','mail car','日本郵便','kei','#d7281e',null,'post'],
+['w','ごみしゅうしゅうしゃ','garbage truck','パッカー車','packer','#2f7d4a']];
+const VEH=VRAW.map((r,i)=>r[0]==='s'||r[0]==='l'?{id:'v'+i,k:r[0],ja:r[1],en:r[2],sub:r[3],shape:r[4],c1:r[5],c2:r[6]||r[5],st:r[7],bot:r[8],win:r[9]}:{id:'v'+i,k:r[0],ja:r[1],en:r[2],sub:r[3],shape:r[4],c1:r[5],c2:r[6],x:r[7]});
+VEH.forEach(v=>{ART[v.id]=v.k==='s'||v.k==='l'?trainArt(v):carArt(v)});
+const vk=en=>VEH.find(v=>v.en===en).id;
+ART.car=ART[vk('Sienta')];
+ART.train=ART[vk('Hitachi')];
+/* ホークスの いろ（くろ・きいろ・しろ） */
+ART.cap=SH(76,44)+`<path d="M24 58Q24 22 60 22Q96 22 96 58Z" fill="#141414"/><path d="M60 24Q50 40 52 57" stroke="#fff" stroke-opacity=".2" stroke-width="2" fill="none"/><path d="M70 58Q100 54 114 64Q96 72 70 64Z" fill="#141414"/><path d="M72 63Q96 69 114 64" stroke="#f5c400" stroke-width="2" fill="none"/><rect x="22" y="56" width="76" height="7" rx="3" fill="#f5c400"/><circle cx="60" cy="23" r="3.5" fill="#f5c400"/>`;
+ART.helmet=ART.helmet.replace('#e0302a','#141414').replace('#b8241f','#050505').replace('#6d1411','#444')+'<path d="M26 60H104" stroke="#f5c400" stroke-width="3"/>';
+ART.hawks=SH(84,26)+`<rect x="49" y="60" width="9" height="20" rx="3" fill="#f8f8f6"/><rect x="62" y="60" width="9" height="20" rx="3" fill="#f8f8f6"/><rect x="49" y="72" width="9" height="8" fill="#141414"/><rect x="62" y="72" width="9" height="8" fill="#141414"/><path d="M74 42L100 10" stroke="#c98a4b" stroke-width="5" stroke-linecap="round"/><path d="M46 42L40 56M74 42L78 50" stroke="#f8f8f6" stroke-width="7" stroke-linecap="round"/><rect x="44" y="36" width="32" height="28" rx="8" fill="#f8f8f6" stroke="#141414" stroke-width="2"/><path d="M60 38V62" stroke="#f5c400" stroke-width="2.5"/><text x="60" y="52" text-anchor="middle" font-size="7" font-family="Fredoka,sans-serif" font-weight="700" fill="#141414">Hawks</text><circle cx="60" cy="26" r="11" fill="#ffd9b8"/><path d="M48 24Q48 12 60 12Q72 12 72 24Z" fill="#141414"/><path d="M70 22H82Q82 26 70 26Z" fill="#141414"/><path d="M48 24H72" stroke="#f5c400" stroke-width="2"/>`;
 const WORDS=[
 {w:'car',a:'car',k:'カー',j:'くるま',c:'v'},{w:'bus',a:'bus',k:'バス',j:'バス',c:'v'},{w:'train',a:'train',k:'トレイン',j:'でんしゃ',c:'v'},{w:'truck',a:'truck',k:'トラック',j:'トラック',c:'v'},{w:'taxi',a:'taxi',k:'タクシー',j:'タクシー',c:'v'},{w:'bike',a:'bike',k:'バイク',j:'じてんしゃ',c:'v'},{w:'plane',a:'plane',k:'プレイン',j:'ひこうき',c:'v'},{w:'ship',a:'ship',k:'シップ',j:'ふね',c:'v'},{w:'helicopter',a:'helicopter',k:'ヘリコプター',j:'ヘリコプター',c:'v'},{w:'fire truck',a:'firetruck',k:'ファイア トラック',j:'しょうぼうしゃ',c:'v'},
 {w:'ball',a:'ball',k:'ボール',j:'ボール',c:'b'},{w:'bat',a:'bat',k:'バット',j:'バット',c:'b'},{w:'glove',a:'glove',k:'グラブ',j:'グローブ',c:'b'},{w:'cap',a:'cap',k:'キャップ',j:'ぼうし',c:'b'},{w:'base',a:'base',k:'ベース',j:'ベース（るい）',c:'b'},{w:'helmet',a:'helmet',k:'ヘルメット',j:'ヘルメット',c:'b'},{w:'trophy',a:'trophy',k:'トロフィー',j:'トロフィー',c:'b'}];
@@ -250,7 +433,7 @@ const TALK=[
 const $=id=>document.getElementById(id);
 const rnd=n=>Math.floor(Math.random()*n);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-let S={runs:0,heard:[],spelled:0,said:0};
+let S={runs:0,heard:[],spelled:0,said:0,days:[]};
 const save=()=>{try{localStorage.setItem('nyEigo',JSON.stringify(S))}catch(e){}};
 const score=()=>{$('sR').textContent=S.runs;$('sH').textContent=S.heard.length;$('sS').textContent=S.spelled;$('sV').textContent=S.said;save()};
 let voice=null;
@@ -263,13 +446,13 @@ const cele=t=>{$('celeT').textContent=t;$('cele').classList.add('on');setTimeout
 /* scene */
 {const cl=(x,y,s)=>`<g class="cl" transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="40" ry="16"/><ellipse cx="22" cy="-10" rx="26" ry="18"/><ellipse cx="-20" cy="-6" rx="20" ry="13"/></g>`;
 const tower=x=>`<rect x="${x}" y="30" width="8" height="100" fill="#5d6b74"/><rect x="${x-26}" y="10" width="60" height="26" rx="3" fill="#3d4a52"/>`+[0,1,2,3].map(i=>[0,1].map(j=>`<circle cx="${x-18+i*15}" cy="${17+j*12}" r="5" fill="#fff6c4"/>`).join('')).join('');
-let car='';for(let i=0;i<4;i++){const x=i*136,lead=i===3;car+=lead?`<path d="M${x} 128H${x+80}Q${x+128} 130 ${x+134} 160V164H${x}Z" fill="#f4f6f8"/><path d="M${x+92} 133Q${x+112} 136 ${x+120} 146H${x+96}Z" fill="#2a3b4f"/>`:`<rect x="${x}" y="128" width="132" height="36" rx="6" fill="#f4f6f8"/>`;car+=`<rect x="${x}" y="150" width="${lead?132:132}" height="5" fill="#1f5fbf"/>`;for(let k=0;k<(lead?5:8);k++)car+=`<rect x="${x+10+k*15}" y="135" width="9" height="8" rx="2" fill="#2a3b4f"/>`}
+let car='';for(let i=0;i<4;i++){const x=i*136,lead=i===3;car+=lead?`<path d="M${x} 128H${x+80}Q${x+128} 130 ${x+134} 160V164H${x}Z" fill="#f4f6f8"/><path d="M${x+92} 133Q${x+112} 136 ${x+120} 146H${x+96}Z" fill="#2a3b4f"/>`:`<rect x="${x}" y="128" width="132" height="36" rx="6" fill="#f4f6f8"/>`;car+=`<rect x="${x}" y="150" width="${lead?132:132}" height="5" fill="#b8336a"/>`;for(let k=0;k<(lead?5:8);k++)car+=`<rect x="${x+10+k*15}" y="135" width="9" height="8" rx="2" fill="#2a3b4f"/>`}
 let sl='';for(let x=0;x<1200;x+=22)sl+=`<rect x="${x}" y="166" width="12" height="6" fill="#6b4f3a"/>`;
 let mow='';for(let i=0;i<14;i++)mow+=`<path class="g2" d="M${i*180-60} 220L${i*180+30} 176H${i*180+120}L${i*180+30} 220Z"/>`;
 $('scene').innerHTML=cl(160,60,1.1)+cl(560,40,.8)+cl(900,70,1.3)+tower(80)+tower(1110)+`<rect x="0" y="112" width="1200" height="60" fill="#23663a"/><rect x="0" y="108" width="1200" height="5" fill="#ffcc1f"/><g class="runner">${car}</g><rect x="0" y="164" width="1200" height="12" fill="#8d7b68"/>${sl}<rect x="0" y="162" width="1200" height="3" fill="#3c3c3c"/><rect class="gr" x="0" y="176" width="1200" height="44"/>${mow}<path d="M780 220Q900 182 1040 182Q1150 182 1240 220Z" fill="#d9894a"/><path d="M80 210Q300 40 640 70" stroke="#fff" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" fill="none"/><circle cx="644" cy="70" r="9" fill="#fff"/><path d="M639 64Q644 70 639 76M649 64Q644 70 649 76" stroke="#e23b3b" stroke-width="1.6" fill="none"/>`}
 /* tabs */
 const tabs=[...document.querySelectorAll('nav button')];
-const show=p=>{tabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.p===p)));['cards','quiz','spell','talk','speak'].forEach(n=>$('p-'+n).hidden=n!==p)};
+const show=p=>{tabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.p===p)));['cards','quiz','spell','talk','speak','kaiwa','zukan'].forEach(n=>$('p-'+n).hidden=n!==p)};
 tabs.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.p);if(b.dataset.p==='quiz'&&Q)say(Q.w);if(b.dataset.p==='spell'&&P)say(P.w)}));
 /* cards */
 let flt='all';
@@ -278,7 +461,7 @@ $('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)
 $('flt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;flt=b.dataset.c;[...$('flt').children].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));drawCards()});
 /* quiz */
 const BP=[[100,172],[172,100],[100,28],[28,100]];
-$('dia').innerHTML=`<svg viewBox="0 0 200 200" aria-label="ダイヤモンド"><path d="M100 196L4 100L100 4L196 100Z" fill="#d9894a"/><path d="M100 160L60 100L100 60L140 100Z" fill="#4aa94f"/><path d="M100 172L172 100L100 28L28 100Z" fill="none" stroke="#fff" stroke-width="3"/><circle cx="100" cy="100" r="8" fill="#c47a3e"/>${BP.map(([x,y],i)=>i?`<rect x="${x-8}" y="${y-8}" width="16" height="16" fill="#fff" transform="rotate(45 ${x} ${y})"/>`:`<path d="M${x-8} ${y-6}H${x+8}V${y+2}L${x} ${y+9}L${x-8} ${y+2}Z" fill="#fff"/>`).join('')}<g class="runner2" id="rn"><circle cx="0" cy="-12" r="9" fill="#ffe0c2"/><path d="M-10 -15Q-10 -24 0 -24Q10 -24 10 -15Z" fill="#1f5fbf"/><path d="M8 -16H15V-14H8Z" fill="#163f85"/><rect x="-8" y="-3" width="16" height="16" rx="5" fill="#e23b3b"/></g><text x="100" y="118" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="13" fill="#fff" font-weight="700" id="dTxt"></text></svg>`;
+$('dia').innerHTML=`<svg viewBox="0 0 200 200" aria-label="ダイヤモンド"><path d="M100 196L4 100L100 4L196 100Z" fill="#d9894a"/><path d="M100 160L60 100L100 60L140 100Z" fill="#4aa94f"/><path d="M100 172L172 100L100 28L28 100Z" fill="none" stroke="#fff" stroke-width="3"/><circle cx="100" cy="100" r="8" fill="#c47a3e"/>${BP.map(([x,y],i)=>i?`<rect x="${x-8}" y="${y-8}" width="16" height="16" fill="#fff" transform="rotate(45 ${x} ${y})"/>`:`<path d="M${x-8} ${y-6}H${x+8}V${y+2}L${x} ${y+9}L${x-8} ${y+2}Z" fill="#fff"/>`).join('')}<g class="runner2" id="rn"><circle cx="0" cy="-12" r="9" fill="#ffe0c2"/><path d="M-10 -15Q-10 -24 0 -24Q10 -24 10 -15Z" fill="#141414"/><path d="M8 -16H15V-14H8Z" fill="#f5c400"/><rect x="-8" y="-3" width="16" height="16" rx="5" fill="#e23b3b"/></g><text x="100" y="118" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="13" fill="#fff" font-weight="700" id="dTxt"></text></svg>`;
 let Q=null,qBase=0,qK=0,qLock=false,qLast='';
 const runner=()=>{const [x,y]=BP[qBase%4];$('rn').style.transform=`translate(${x}px,${y}px)`;$('dTxt').textContent=['ホームから','1るい','2るい','3るい'][qBase%4]};
 const strikes=()=>{$('qK').innerHTML=[0,1,2].map(i=>`<i class="${i<qK?'on':''}"></i>`).join('')};
@@ -300,19 +483,94 @@ $('talk').innerHTML=TALK.map((t,i)=>`<div class="ph">${svg(t.a)}<div><div class=
 $('talk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w)say(b.dataset.w,.75);else say(TALK[+b.dataset.i].e,+b.dataset.r)});
 /* speak（Safari・Chrome の音声認識。iPad は Safari で開く） */
 const NEAR={car:['card','cart','core','call'],bus:['boss','bass','buzz'],bat:['bad','bet','but','bath'],cap:['cup','cop','cab','cat'],ship:['sheep','chip','shape'],base:['bass','vase','bays'],bike:['bite','buy','pike'],ball:['bowl','bull','bill','all'],taxi:['taxis','texas'],plane:['plain','play'],glove:['love','gloves','globe'],truck:['track','trucks'],train:['trains','rain'],helmet:['helmets'],trophy:['trophies'],helicopter:['helicopters'],'fire truck':['firetruck','fire trucks']};
-const norm=t=>t.toLowerCase().replace(/[^a-z\s'ァ-ヶー]/g,' ').replace(/\s+/g,' ').trim();
+const norm=t=>t.toLowerCase().replace(/[^a-z0-9\s'ァ-ヶー]/g,' ').replace(/\s+/g,' ').trim();
 const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
 let V=null,vMode='w',vIdx=rnd(WORDS.length),tIdx=rnd(TALK.length),rec=null,vOn=false,vDone=false;
 const newV=()=>{vDone=false;$('vMsg').textContent='';$('vMsg').className='msg';$('vHeard').textContent='';if(vMode==='w'){V=WORDS[vIdx%WORDS.length];$('vPic').innerHTML=svg(V.a)+`<div><div class="j">${V.j}</div><div class="spw">${V.w}</div></div>`;$('vTarget').innerHTML=''}else{V=TALK[tIdx%TALK.length];$('vPic').innerHTML=svg(V.a)+`<div><div class="j">${V.j}</div></div>`;$('vTarget').innerHTML=`<div class="sps">${V.e.split(' ').map(w=>`<span>${w}</span>`).join('')}</div>`}};
 const judge=alts=>{const all=alts.map(norm);$('vHeard').innerHTML='きこえた ことば：<b></b>';$('vHeard').querySelector('b').textContent=alts[0]||'（きこえなかった）';if(vMode==='w'){const t=V.w,k=V.k.replace(/\s/g,''),squash=s=>s.replace(/\s/g,'');const exact=all.some(a=>(' '+a+' ').includes(' '+t+' ')||squash(a).includes(squash(t))||squash(a).includes(k));const near=!exact&&all.some(a=>(NEAR[t]||[]).some(n=>(' '+a+' ').includes(' '+n+' ')));if(exact||near){vDone=true;fx(1);S.said++;score();$('vMsg').textContent=exact?'せいかい！ じょうず！':'おしい！ ほぼ せいかい！';$('vMsg').className='msg good';if(exact)cele('Great!');setTimeout(()=>{if(vDone){vIdx++;newV()}},2200)}else{fx(0);$('vMsg').textContent='もういちど いってみよう';setTimeout(()=>say(t,.7),400)}}else{const ws=V.e.split(' ').map(w=>norm(w)),best=all[0]||'';let hit=0;const spans=[...$('vTarget').querySelectorAll('span')];ws.forEach((w,i)=>{const ok=all.some(a=>(' '+a+' ').includes(' '+w+' '));spans[i].classList.toggle('hit',ok);if(ok)hit++});if(hit===ws.length){vDone=true;fx(1);S.said++;score();cele('Perfect!');$('vMsg').textContent='ぜんぶ いえた！';$('vMsg').className='msg good';setTimeout(()=>{if(vDone){tIdx++;newV()}},2600)}else{fx(hit?1:0);$('vMsg').textContent=`${ws.length}こ のうち ${hit}こ あってた！`;$('vMsg').className=hit?'msg good':'msg'}}};
 const micUI=on=>{vOn=on;$('vMic').classList.toggle('on',on);$('vMic').setAttribute('aria-label',on?'きいてるよ':'おして はなす');if(on){$('vHeard').textContent='きいてるよ…'}};
 if(!Rec){$('vMic').disabled=true;$('vHow').textContent='この ブラウザでは はなす きのうが つかえません。iPad なら Safari で ひらいてね。'}
-$('vMic').addEventListener('click',()=>{if(!Rec)return;if(vOn){try{rec.stop()}catch(e){}return}try{speechSynthesis.cancel()}catch(e){}rec=new Rec();rec.lang='en-US';rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=false;let fin=null,last='';rec.onresult=e=>{const r=e.results[e.results.length-1];last=r[0].transcript;$('vHeard').textContent='きいてるよ… '+last;if(r.isFinal){fin=[...r].map(a=>a.transcript)}};rec.onerror=e=>{micUI(false);if(e.error==='not-allowed'||e.error==='service-not-allowed')$('vMsg').textContent='マイクが つかえません。せっていで マイクと Siri を ゆるしてね';else if(e.error==='no-speech')$('vMsg').textContent='きこえなかったよ。もういちど おしてね'};rec.onend=()=>{micUI(false);if(fin||last)judge(fin||[last])};try{rec.start();micUI(true)}catch(e){micUI(false)}});
+$('vMic').addEventListener('click',()=>{if(!Rec)return;if(vOn){try{rec.stop()}catch(e){}return}try{speechSynthesis.cancel()}catch(e){}rec=new Rec();rec.lang='en-US';rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=false;let fin=null,last='';rec.onresult=e=>{const r=e.results[e.results.length-1];last=r[0].transcript;$('vHeard').textContent='きいてるよ… '+last;if(r.isFinal){fin=Array.from({length:r.length},(_,i)=>r[i].transcript)}};rec.onerror=e=>{micUI(false);if(e.error==='not-allowed'||e.error==='service-not-allowed')$('vMsg').textContent='マイクが つかえません。せっていで マイクと Siri を ゆるしてね';else if(e.error==='no-speech')$('vMsg').textContent='きこえなかったよ。もういちど おしてね'};rec.onend=()=>{micUI(false);if(fin||last)judge(fin||[last])};try{rec.start();micUI(true)}catch(e){micUI(false)}});
 $('vSay').addEventListener('click',()=>say(V.w||V.e,.75));
 $('vNext').addEventListener('click',()=>{if(vMode==='w')vIdx++;else tIdx++;newV();say(V.w||V.e,.8)});
 $('vMode').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;vMode=b.dataset.m;[...$('vMode').children].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));newV()});
+/* ずかん */
+let zf='all';
+const zSay=v=>v.k==='c'?`${v.en}. It's a ${v.sub} car.`:v.k==='w'?`It's a ${v.en}.`:v.k==='s'?`${v.en}. It's a bullet train.`:`${v.en}. It's a limited express.`;
+const drawZ=()=>{$('zCount').textContent=`ぜんぶで ${VEH.length}しゅるい`;$('zk').innerHTML=VEH.filter(v=>zf==='all'||v.k===zf).map(v=>`<button class="card zc" data-id="${v.id}">${svg(v.id)}<div class="zn">${v.ja}</div><div class="ze">${v.en}</div><div class="k">${v.k==='c'?v.sub.toUpperCase():v.sub}</div></button>`).join('')};
+$('zk').addEventListener('click',e=>{const b=e.target.closest('.zc');if(!b)return;const v=VEH.find(x=>x.id===b.dataset.id);say(zSay(v),.8);b.classList.add('say');setTimeout(()=>b.classList.remove('say'),700)});
+$('zf').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;zf=b.dataset.z;[...$('zf').children].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));drawZ()});
+/* かいわ：にほんごで せつめい → えいごで しつもん → こたえる → ヒント → おてほん */
+const DAYS=[
+{t:'これは なに？',qs:[
+{p:'car',ja:'これは なにかな？ えいごで きかれたら「イッツ ア 〜」で こたえるよ。',q:'What is this?',a:"It's a car.",n:[['car','cars','sienta','sienna','cienta']],h:'くるまは「カー」。「イッツ ア カー」って いってみよう。'},
+{p:'train',ja:'つぎは とっきゅう ひたち。でんしゃは えいごで なんて いうかな？',q:'What is this?',a:"It's a train.",n:[['train','trains','hitachi']],h:'でんしゃは「トレイン」。「イッツ ア トレイン」。'},
+{p:'ball',ja:'やきゅうの どうぐだよ。',q:'What is this?',a:"It's a ball.",n:[['ball','balls','bowl','bull']],h:'ボールは えいごでも「ボール」。「イッツ ア ボール」。'},
+{p:'bat',ja:'これも やきゅうの どうぐ。',q:'What is this?',a:"It's a bat.",n:[['bat','bats','bad','back','bath']],h:'「バット」。「イッツ ア バット」。'},
+{p:'v:Hayabusa',ja:'しんかんせん はやぶさ。しんかんせんも「トレイン」で いいよ。',q:'What is this?',a:"It's a train.",n:[['train','trains','bullet','hayabusa']],h:'「イッツ ア トレイン」。「バレット トレイン」でも せいかい。'}]},
+{t:'なにいろ？',qs:[
+{p:'v:Hayabusa',ja:'いろを きくときは「ワット カラー」。はやぶさは みどりいろ。みどりは「グリーン」。',q:'What color is it?',a:"It's green.",n:[['green','greens','queen','grin']],h:'みどりは「グリーン」。「イッツ グリーン」。'},
+{p:'v:Komachi',ja:'こまちは あかい しんかんせん。あかは「レッド」。',q:'What color is it?',a:"It's red.",n:[['red','read','rid','bread']],h:'あかは「レッド」。「イッツ レッド」。'},
+{p:'v:Doctor Yellow',ja:'ドクターイエローは きいろ。きいろは「イエロー」。',q:'What color is it?',a:"It's yellow.",n:[['yellow','yello','jello']],h:'きいろは「イエロー」。「イッツ イエロー」。'},
+{p:'train',ja:'ひたちは しろい とっきゅう。しろは「ホワイト」。',q:'What color is it?',a:"It's white.",n:[['white','wide','wait','whyte']],h:'しろは「ホワイト」。「イッツ ホワイト」。'},
+{p:'glove',ja:'グローブは ちゃいろ。ちゃいろは「ブラウン」。',q:'What color is it?',a:"It's brown.",n:[['brown','braun','browne','round']],h:'ちゃいろは「ブラウン」。「イッツ ブラウン」。'}]},
+{t:'すき？',qs:[
+{p:'train',ja:'「すき？」は「ドゥ ユー ライク」。すきなら「イエス アイ ドゥ」で こたえるよ。',q:'Do you like trains?',a:'Yes, I do.',n:[['yes','yeah','yep','no']],h:'すきなら「イエス アイ ドゥ」、すきじゃ ないなら「ノー アイ ドント」。'},
+{p:'car',ja:'くるまは すきかな？',q:'Do you like cars?',a:'Yes, I do.',n:[['yes','yeah','yep','no']],h:'「イエス アイ ドゥ」。'},
+{p:'ball',ja:'やきゅうは えいごで「ベースボール」。',q:'Do you like baseball?',a:'Yes, I do.',n:[['yes','yeah','yep','no']],h:'「イエス アイ ドゥ」。'},
+{p:'hawks',ja:'すきな ものを いうときは「アイ ライク 〜」。',q:'What do you like?',a:'I like trains.',n:[['like','likes']],h:'「アイ ライク トレインズ」や「アイ ライク ベースボール」。すきな ものを いれてね。'},
+{p:'v:Hayabusa',ja:'はやぶさは すきかな？',q:'Do you like the Hayabusa?',a:'Yes, I do.',n:[['yes','yeah','yep','no']],h:'「イエス アイ ドゥ」。'}]},
+{t:'はやい？ おおきい？',qs:[
+{p:'v:Hayabusa',ja:'はやいは「ファスト」。はい なら「イエス イット イズ」。',q:'Is it fast?',a:'Yes, it is.',n:[['yes','yeah','yep']],h:'しんかんせんは はやいから「イエス イット イズ」。'},
+{p:'bike',ja:'じてんしゃは しんかんせんより おそいね。いいえ は「ノー」。',q:'Is it fast?',a:"No, it isn't.",n:[['no','not','nope','know']],h:'「ノー イット イズント」。'},
+{p:'bus',ja:'おおきいは「ビッグ」。バスは おおきいね。',q:'Is it big?',a:'Yes, it is.',n:[['yes','yeah','yep']],h:'「イエス イット イズ」。'},
+{p:'ball',ja:'ボールは ちいさいね。ちいさいは「スモール」。',q:'Is it big?',a:"No, it's small.",n:[['no','small','not','nope','know']],h:'「ノー」か「イッツ スモール」。'},
+{p:'train',ja:'ながいは「ロング」。ひたちは ながい でんしゃだね。',q:'Is the train long?',a:'Yes, it is.',n:[['yes','yeah','yep','long']],h:'「イエス イット イズ」。'}]},
+{t:'いくつ？',qs:[
+{p:'m:ball:3',ja:'かずを きくときは「ハウ メニー」。ボールは いくつ？',q:'How many balls?',a:'Three.',n:[['three','3','tree','free']],h:'1は ワン、2は ツー、3は「スリー」。'},
+{p:'m:bat:2',ja:'バットは いくつ？',q:'How many bats?',a:'Two.',n:[['two','2','to','too']],h:'2は「ツー」。'},
+{p:'m:car:4',ja:'シエンタが ならんで いるよ。',q:'How many cars?',a:'Four.',n:[['four','4','for','fore']],h:'4は「フォー」。'},
+{p:'m:glove:5',ja:'グローブは いくつ？',q:'How many gloves?',a:'Five.',n:[['five','5','fife']],h:'5は「ファイブ」。'},
+{p:'train',ja:'でんしゃは いくつ？',q:'How many trains?',a:'One.',n:[['one','1','won','wan']],h:'1は「ワン」。'}]},
+{t:'やきゅうを しよう',qs:[
+{p:'bat',ja:'バットで ボールを うつ。うつは「ヒット」。',q:'What do you do with a bat?',a:'I hit the ball.',n:[['hit','hits','heat','hid']],h:'「アイ ヒット ザ ボール」。「ヒット」だけでも いいよ。'},
+{p:'glove',ja:'グローブで ボールを とる。とるは「キャッチ」。',q:'What do you do with a glove?',a:'I catch the ball.',n:[['catch','catches','cash','ketch']],h:'「アイ キャッチ ザ ボール」。'},
+{p:'ball',ja:'ボールを なげる。なげるは「スロー」。',q:'What do you do with a ball?',a:'I throw the ball.',n:[['throw','throws','threw','through','slow']],h:'「アイ スロー ザ ボール」。'},
+{p:'base',ja:'うったら ベースへ はしるよね。はしるは「ラン」。',q:'You hit the ball. What do you do?',a:'I run.',n:[['run','runs','ran','running']],h:'「アイ ラン」。'},
+{p:'trophy',ja:'しあいに かったら「ウィー ウォン」！',q:'Did you win?',a:'Yes! We won!',n:[['won','win','one','yes','yeah']],h:'かったら「イエス ウィー ウォン」。'}]},
+{t:'ホークスと いっしょに',qs:[
+{p:'hawks',ja:'すきな チームを きかれたら「アイ ライク ザ ホークス」。',q:'Which team do you like?',a:'I like the Hawks.',n:[['hawks','hawk','hox','hocks','hawke','fox']],h:'「アイ ライク ザ ホークス」。'},
+{p:'cap',ja:'ホークスの ぼうしは くろ。くろは「ブラック」。',q:'What color is the cap?',a:"It's black.",n:[['black','block','blank']],h:'くろは「ブラック」。「イッツ ブラック」。'},
+{p:'train',ja:'ふくしゅう だよ。これは なに？',q:'What is this?',a:"It's a train.",n:[['train','trains','hitachi']],h:'「イッツ ア トレイン」。'},
+{p:'car',ja:'シエンタは あおっぽい いろ。あおは「ブルー」。',q:'What color is it?',a:"It's blue.",n:[['blue','blew','gray','grey']],h:'あおは「ブルー」。「イッツ ブルー」。'},
+{p:'ball',ja:'「レッツ プレイ ベースボール」は「やきゅう しよう」。「オーケー！」で こたえよう。',q:"Let's play baseball!",a:"OK! Let's play!",n:[['ok','okay','play','yes','yeah','sure']],h:'「オーケー」や「レッツ プレイ」で いいよ。'}]}];
+const multi=(k,n)=>{const c=n<=2?n:n<=4?2:3,r=Math.ceil(n/c),w=120/c,h=90/r,s=Math.min(w/120,h/90)*.95;let o='';for(let i=0;i<n;i++){const x=(i%c)*w+(w-120*s)/2,y=Math.floor(i/c)*h+(h-90*s)/2;o+=`<g transform="translate(${x} ${y}) scale(${s})">${uniq(ART[k])}</g>`}return o};
+const pic=p=>p.startsWith('m:')?`<svg viewBox="0 0 120 90" aria-hidden="true">${multi(p.split(':')[1],+p.split(':')[2])}</svg>`:p.startsWith('v:')?svg(vk(p.slice(2))):svg(p);
+const jaV=()=>{try{return speechSynthesis.getVoices().find(v=>/^ja/i.test(v.lang))||null}catch(e){return null}};
+const seq=(list,done)=>{try{speechSynthesis.cancel();list.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x.t);const ja=x.l==='ja';u.lang=ja?'ja-JP':'en-US';u.rate=x.r||(ja?1:.85);const v=ja?jaV():voice;if(v)u.voice=v;if(done&&i===list.length-1)u.onend=done;speechSynthesis.speak(u)})}catch(e){}};
+const kMatch=(alts,g)=>g.every(ws=>alts.some(a=>{const s=' '+norm(a)+' ';return ws.some(w=>s.includes(' '+w+' '))}));
+let K=null;
+const drawDays=()=>{$('kDays').innerHTML=DAYS.map((d,i)=>{const b=S.days[i],lock=i>0&&S.days[i-1]==null;return `<button class="day${b!=null?' clr':''}" data-d="${i}"${lock?' disabled':''}><b>Day${i+1}</b><span>${d.t}</span><span class="st">${b!=null?'★'.repeat(b)+'☆'.repeat(d.qs.length-b):lock?'まえの Day を クリアしてね':d.qs.length+'もん'}</span></button>`}).join('')};
+const kShow=on=>{$('kDays').hidden=on;$('kLesson').hidden=!on};
+const kRender=()=>{const d=DAYS[K.d],q=d.qs[K.i];$('kLesson').innerHTML=`<div class="khead"><button class="chip" id="kBack">Day いちらん</button><b>Day${K.d+1} ${d.t}</b><span class="kd">${d.qs.map((_,i)=>`<i class="${i<K.i?'on':i===K.i?'now':''}"></i>`).join('')}</span></div><div class="kgrid"><div class="pic">${pic(q.p)}</div><div><div class="bub"><div class="who">せんせい</div><div>${q.ja}</div><div class="bq">${q.q}</div></div>${K.tr>=1?`<div class="bub hint"><div class="who">ヒント</div>${q.h}</div>`:''}${K.tr>=2?`<div class="bub model"><div class="who">おてほん（まねしてね）</div><b>${q.a}</b></div>`:''}<div class="msg" id="kMsg" aria-live="polite"></div><div class="microw"><button class="mic" id="kMic" aria-label="おして こたえる"${Rec?'':' disabled'}><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1a7 7 0 0 0 6-6.9h-2z"/></svg></button><div class="kbtn"><button class="big alt" id="kRep">もういちど きく</button><button class="chip" id="kHint">ヒント</button><button class="chip" id="kPass">いえた！</button></div></div><div class="heardt" id="kHeard">${Rec?'':'この ブラウザでは マイクが つかえません。いえたら「いえた！」を おしてね。'}</div></div></div>`};
+const kQ=()=>{K.tr=0;K.lock=false;kRender();const q=DAYS[K.d].qs[K.i];seq([{t:q.ja,l:'ja'},{t:q.q,l:'en'}])};
+const kStart=d=>{K={d,i:0,tr:0,ok:0,lock:false};kShow(true);kQ()};
+const kNext=()=>{K.i++;if(K.i>=DAYS[K.d].qs.length)kFinish();else kQ()};
+const kGood=()=>{if(K.lock)return;K.lock=true;if(K.tr===0)K.ok++;fx(1);const q=DAYS[K.d].qs[K.i];$('kMsg').textContent=K.tr===0?'せいかい！ すごい！':'できた！ よく がんばったね';$('kMsg').className='msg good';seq([{t:'Great!',l:'en'},{t:q.a,l:'en'}]);setTimeout(kNext,2600)};
+const kBad=()=>{if(K.lock)return;const q=DAYS[K.d].qs[K.i];K.tr++;fx(0);if(K.tr===1){kRender();$('kMsg').textContent='おしい！ ヒントを きいてね';seq([{t:'おしい！ ヒントだよ。'+q.h,l:'ja'},{t:q.q,l:'en'}])}else if(K.tr===2){kRender();$('kMsg').textContent='おてほんを まねして いってみよう';seq([{t:'まねして いってみよう。',l:'ja'},{t:q.a,l:'en',r:.7}])}else{K.lock=true;$('kMsg').textContent='よく がんばったね！ つぎへ いこう';seq([{t:'Good try!',l:'en'}]);setTimeout(kNext,2200)}};
+const kFinish=()=>{const d=K.d,n=DAYS[d].qs.length;S.days[d]=Math.max(S.days[d]==null?-1:S.days[d],K.ok);score();drawDays();cele(`Day ${d+1} clear!`);seq([{t:`Day ${d+1} clear! Great job!`,l:'en'}]);$('kLesson').innerHTML=`<div class="res"><b style="font-size:30px">Day${d+1} クリア！</b><div class="stars">${'★'.repeat(K.ok)}${'☆'.repeat(n-K.ok)}</div><p>ヒントなしで ${K.ok}もん せいかい</p><div class="kbtn" style="justify-content:center">${d+1<DAYS.length?`<button class="big" id="kNextDay">Day${d+2} へ すすむ</button>`:''}<button class="big alt" id="kAgain">もういちど</button><button class="chip" id="kBack">Day いちらん</button></div></div>`};
+const kListen=btn=>{if(!Rec||K.lock)return;const out=$('kHeard');if(btn.classList.contains('on')){try{rec.stop()}catch(e){}return}try{speechSynthesis.cancel()}catch(e){}rec=new Rec();rec.lang='en-US';rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=false;let fin=null,last='';const ui=on=>{btn.classList.toggle('on',on);if(on)out.textContent='きいてるよ…'};rec.onresult=e=>{const r=e.results[e.results.length-1];last=r[0].transcript;out.textContent='きいてるよ… '+last;if(r.isFinal)fin=Array.from({length:r.length},(_,i)=>r[i].transcript)};rec.onerror=e=>{ui(false);if(/not-allowed/.test(e.error))out.textContent='マイクが つかえません。せっていで マイクと Siri を ゆるしてね';else if(e.error==='no-speech')out.textContent='きこえなかったよ。もういちど おしてね'};rec.onend=()=>{ui(false);const alts=fin||(last?[last]:null);if(!alts)return;out.textContent='きこえた ことば：';const b=document.createElement('b');b.textContent=alts[0];out.append(b);if(kMatch(alts,DAYS[K.d].qs[K.i].n))kGood();else kBad()};try{rec.start();ui(true)}catch(e){ui(false)}};
+$('kDays').addEventListener('click',e=>{const b=e.target.closest('.day');if(b&&!b.disabled)kStart(+b.dataset.d)});
+$('kLesson').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=K&&DAYS[K.d].qs[K.i];
+if(b.id==='kBack'){try{speechSynthesis.cancel()}catch(x){}kShow(false);drawDays()}
+else if(b.id==='kMic')kListen(b);
+else if(b.id==='kRep')seq([{t:q.q,l:'en',r:.75}]);
+else if(b.id==='kHint'){if(K.tr===0){K.tr=1;kRender()}seq([{t:q.h,l:'ja'},{t:q.q,l:'en'}])}
+else if(b.id==='kPass')kGood();
+else if(b.id==='kAgain')kStart(K.d);
+else if(b.id==='kNextDay')kStart(K.d+1)});
 /* start */
-const start=d=>{try{const v=d&&d.runs!=null?d:JSON.parse(localStorage.getItem('nyEigo')||'null');if(v&&Array.isArray(v.heard))S={runs:+v.runs||0,heard:v.heard.filter(a=>ART[a]),spelled:+v.spelled||0,said:+v.said||0}}catch(e){}score();drawCards();runner();strikes();newQ(false);newS();newV()};
+const start=d=>{try{const v=d&&d.runs!=null?d:JSON.parse(localStorage.getItem('nyEigo')||'null');if(v&&Array.isArray(v.heard))S={runs:+v.runs||0,heard:v.heard.filter(a=>ART[a]),spelled:+v.spelled||0,said:+v.said||0,days:Array.isArray(v.days)?v.days.map(x=>x==null?null:+x):[]}}catch(e){}score();drawCards();runner();strikes();newQ(false);newS();newV();drawDays();drawZ()};
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
