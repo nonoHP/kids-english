@@ -11,3 +11,8 @@
 - 「ホークス」：2026年度の選手121人（NPB公式の名簿＋Wikipedia要約を agy で子ども向けに整理）。背番号入りの選手の絵
 - データ：`data/hawks_2026.json`・`data/cars_agy.json`（実在の車172台。agy で集め、Wikipedia で照合）。`python tools/build_data.py` で index.html に書き込む
 - 1ファイル（index.html）だけで動く。遊んだ記録はその機器の中にだけ残る
+
+## 表記の決まり（2026-12-05）
+- 画面に出る文字に漢字は使わない（ひらがな・カタカナ・英語）。ことばも子ども向け（ロールプレイ→おしゃべり、スペル→もじならべ など）
+- 選手の名前は NPB 公式の選手ページの読み（data/hawks_2026.json の kana）。車・電車のメーカー名や形式は tools/build_data.py の KANA の表でひらがなにする。データを足したら `python tools/build_data.py` の最後に出る「のこった かんじ」が空か確かめる
+- 英語の名前は SOUMA（読み上げは Souma）

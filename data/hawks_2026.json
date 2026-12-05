@@ -4,13 +4,13 @@
   "season": 2026,
   "roster_source": "https://npb.jp/bis/teams/rst_h.html",
   "collected": "2026-12-04",
-  "note": "背番号・生年月日・身長・体重・投げ打ちはNPB公式。読み・英語表記・ひとことは Wikipedia 要約をもとに agy（Gemini）が作成。未確認の項目あり"
+  "note": "背番号・生年月日・身長・体重・投げ打ちはNPB公式。読み・英語表記・ひとことは Wikipedia 要約をもとに agy（Gemini）が作成。未確認の項目あり。kana は NPB 公式の選手ページの読み（2026-12-05 取得。監督のみ手入力）"
  },
  "players": [
   {
    "no": "90",
    "name": "小久保 裕紀",
-   "kana": "",
+   "kana": "こくぼ・ひろき",
    "en": "Hiroki Kokubo",
    "pos": "監督",
    "pos_en": "manager",
@@ -29,7 +29,7 @@
   {
    "no": "2",
    "name": "スチュワート・ジュニア",
-   "kana": "",
+   "kana": "カーター・スチュワート・ジュニア",
    "en": "Scott Carter Stewart Jr.",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -48,7 +48,7 @@
   {
    "no": "10",
    "name": "上沢 直之",
-   "kana": "",
+   "kana": "うわさわ・なおゆき",
    "en": "Naoyuki Uwasawa",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -67,7 +67,7 @@
   {
    "no": "11",
    "name": "津森 宥紀",
-   "kana": "",
+   "kana": "つもり・ゆうき",
    "en": "Yuki Tsumori",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -86,7 +86,7 @@
   {
    "no": "13",
    "name": "稲川 竜汰",
-   "kana": "",
+   "kana": "いながわ・りゅうた",
    "en": "Ryuta Inagawa",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -105,7 +105,7 @@
   {
    "no": "14",
    "name": "ラトリッジ",
-   "kana": "",
+   "kana": "ジャクソン・ラトリッジ",
    "en": "Rutledge",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -124,7 +124,7 @@
   {
    "no": "16",
    "name": "東浜 巨",
-   "kana": "",
+   "kana": "ひがしはま・なお",
    "en": "Nao Higashihama",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -143,7 +143,7 @@
   {
    "no": "17",
    "name": "張 峻ウェイ",
-   "kana": "",
+   "kana": "ちゃん・じゅんうぇい",
    "en": "Junwei Zhang",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -162,7 +162,7 @@
   {
    "no": "18",
    "name": "徐 若熙",
-   "kana": "",
+   "kana": "しゅー・るおしー",
    "en": "Ruoxi Xu",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -181,7 +181,7 @@
   {
    "no": "19",
    "name": "大津 亮介",
-   "kana": "",
+   "kana": "おおつ・りょうすけ",
    "en": "Ryosuke Otsu",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -200,7 +200,7 @@
   {
    "no": "20",
    "name": "村上 泰斗",
-   "kana": "",
+   "kana": "むらかみ・たいと",
    "en": "Taito Murakami",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -219,7 +219,7 @@
   {
    "no": "22",
    "name": "藤原 大翔",
-   "kana": "",
+   "kana": "ふじわら・はると",
    "en": "Haruto Fujiwara",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -238,7 +238,7 @@
   {
    "no": "26",
    "name": "鈴木 豪太",
-   "kana": "",
+   "kana": "すずき・ごうた",
    "en": "Gota Suzuki",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -257,7 +257,7 @@
   {
    "no": "27",
    "name": "岩井 俊介",
-   "kana": "",
+   "kana": "いわい・しゅんすけ",
    "en": "Shunsuke Iwai",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -276,7 +276,7 @@
   {
    "no": "28",
    "name": "安德 駿",
-   "kana": "",
+   "kana": "あんとく・しゅん",
    "en": "Shun Antoku",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -295,7 +295,7 @@
   {
    "no": "29",
    "name": "大江 竜聖",
-   "kana": "",
+   "kana": "おおえ・りゅうせい",
    "en": "Ryusei Oe",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -314,7 +314,7 @@
   {
    "no": "30",
    "name": "中村 稔弥",
-   "kana": "",
+   "kana": "なかむら・としや",
    "en": "Toshiya Nakamura",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -333,7 +333,7 @@
   {
    "no": "34",
    "name": "アルメンタ",
-   "kana": "",
+   "kana": "アレクサンダー・アルメンタ",
    "en": "Armenta",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -352,7 +352,7 @@
   {
    "no": "35",
    "name": "モイネロ",
-   "kana": "",
+   "kana": "リバン・モイネロ",
    "en": "Livan Moinelo",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -371,7 +371,7 @@
   {
    "no": "39",
    "name": "尾形 崇斗",
-   "kana": "",
+   "kana": "やまもと・ゆうだい",
    "en": "Yudai Yamamoto",
    "pos": "投手",
    "pos_en": "catcher",
@@ -390,7 +390,7 @@
   {
    "no": "40",
    "name": "杉山 一樹",
-   "kana": "",
+   "kana": "すぎやま・かずき",
    "en": "Kazuki Sugiyama",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -409,7 +409,7 @@
   {
    "no": "41",
    "name": "前田 悠伍",
-   "kana": "",
+   "kana": "まえだ・ゆうご",
    "en": "Yugo Maeda",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -428,7 +428,7 @@
   {
    "no": "42",
    "name": "伊藤 優輔",
-   "kana": "",
+   "kana": "いとう・ゆうすけ",
    "en": "Yusuke Ito",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -447,7 +447,7 @@
   {
    "no": "43",
    "name": "北斗",
-   "kana": "",
+   "kana": "ほくと",
    "en": "Tomoya Inoue",
    "pos": "投手",
    "pos_en": "infielder",
@@ -466,7 +466,7 @@
   {
    "no": "47",
    "name": "大関 友久",
-   "kana": "",
+   "kana": "おおぜき・ともひさ",
    "en": "Tomohisa Ozeki",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -485,7 +485,7 @@
   {
    "no": "48",
    "name": "藤井 皓哉",
-   "kana": "",
+   "kana": "ふじい・こうや",
    "en": "Koya Fujii",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -504,7 +504,7 @@
   {
    "no": "49",
    "name": "松本 晴",
-   "kana": "",
+   "kana": "まつもと・はる",
    "en": "Haru Matsumoto",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -523,7 +523,7 @@
   {
    "no": "50",
    "name": "相良 雅斗",
-   "kana": "",
+   "kana": "さがら・まさと",
    "en": "Masato Sagara",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -542,7 +542,7 @@
   {
    "no": "51",
    "name": "前田 純",
-   "kana": "",
+   "kana": "まえだ・じゅん",
    "en": "Jun Maeda",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -561,7 +561,7 @@
   {
    "no": "53",
    "name": "大山 凌",
-   "kana": "",
+   "kana": "おおやま・りょう",
    "en": "Ryo Oyama",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -580,7 +580,7 @@
   {
    "no": "54",
    "name": "オスナ",
-   "kana": "",
+   "kana": "ロベルト・オスナ",
    "en": "Osuna",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -599,7 +599,7 @@
   {
    "no": "58",
    "name": "木村 大成",
-   "kana": "",
+   "kana": "きむら・たいせい",
    "en": "Taisei Kimura",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -618,7 +618,7 @@
   {
    "no": "59",
    "name": "大竹 風雅",
-   "kana": "",
+   "kana": "おおたけ・ふうが",
    "en": "Fuga Otake",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -637,7 +637,7 @@
   {
    "no": "60",
    "name": "大野 稼頭央",
-   "kana": "",
+   "kana": "おおの・かずお",
    "en": "Kazuo Ono",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -656,7 +656,7 @@
   {
    "no": "63",
    "name": "ヘルナンデス",
-   "kana": "",
+   "kana": "ダーウィンゾン・ヘルナンデス",
    "en": "Hernandez",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -675,7 +675,7 @@
   {
    "no": "64",
    "name": "上茶谷 大河",
-   "kana": "",
+   "kana": "かみちゃたに・たいが",
    "en": "Taiga Kamichatani",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -694,7 +694,7 @@
   {
    "no": "66",
    "name": "松本 裕樹",
-   "kana": "",
+   "kana": "まつもと・ゆうき",
    "en": "Yuki Matsumoto",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -713,7 +713,7 @@
   {
    "no": "68",
    "name": "木村 光",
-   "kana": "",
+   "kana": "きむら・ひかる",
    "en": "Hikaru Kimura",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -732,7 +732,7 @@
   {
    "no": "69",
    "name": "岩崎 峻典",
-   "kana": "",
+   "kana": "いわさき・しゅんすけ",
    "en": "Shunsuke Iwasaki",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -751,7 +751,7 @@
   {
    "no": "85",
    "name": "ロドリゲス",
-   "kana": "",
+   "kana": "ルイス・ロドリゲス",
    "en": "Rodriguez",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -770,7 +770,7 @@
   {
    "no": "95",
    "name": "小林 樹斗",
-   "kana": "",
+   "kana": "こばやし・たつと",
    "en": "Tatsuto Kobayashi",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -789,7 +789,7 @@
   {
    "no": "00",
    "name": "渡邉 陸",
-   "kana": "",
+   "kana": "わたなべ・りく",
    "en": "Riku Watanabe",
    "pos": "捕手",
    "pos_en": "catcher",
@@ -808,7 +808,7 @@
   {
    "no": "12",
    "name": "嶺井 博希",
-   "kana": "",
+   "kana": "みねい・ひろき",
    "en": "Hiroki Minei",
    "pos": "捕手",
    "pos_en": "catcher",
@@ -827,7 +827,7 @@
   {
    "no": "39",
    "name": "山本 祐大",
-   "kana": "",
+   "kana": "やまもと・ゆうだい",
    "en": "Yudai Yamamoto",
    "pos": "捕手",
    "pos_en": "catcher",
@@ -846,7 +846,7 @@
   {
    "no": "45",
    "name": "谷川原 健太",
-   "kana": "",
+   "kana": "たにがわら・けんた",
    "en": "Kenta Tanigawara",
    "pos": "捕手",
    "pos_en": "catcher",
@@ -865,7 +865,7 @@
   {
    "no": "55",
    "name": "石塚 綜一郎",
-   "kana": "",
+   "kana": "いしづか・そういちろう",
    "en": "Soichiro Ishizuka",
    "pos": "捕手",
    "pos_en": "catcher",
@@ -884,7 +884,7 @@
   {
    "no": "62",
    "name": "海野 隆司",
-   "kana": "",
+   "kana": "うみの・たかし",
    "en": "Takashi Umino",
    "pos": "捕手",
    "pos_en": "catcher",
@@ -903,7 +903,7 @@
   {
    "no": "65",
    "name": "藤田 悠太郎",
-   "kana": "",
+   "kana": "ふじた・ゆうたろう",
    "en": "Yutaro Fujita",
    "pos": "捕手",
    "pos_en": "catcher",
@@ -922,7 +922,7 @@
   {
    "no": "0",
    "name": "川瀬 晃",
-   "kana": "",
+   "kana": "かわせ・ひかる",
    "en": "Hikaru Kawase",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -941,7 +941,7 @@
   {
    "no": "4",
    "name": "ダウンズ",
-   "kana": "",
+   "kana": "ジーター・ダウンズ",
    "en": "",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -960,7 +960,7 @@
   {
    "no": "5",
    "name": "山川 穂高",
-   "kana": "",
+   "kana": "やまかわ・ほたか",
    "en": "Hotaka Yamakawa",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -979,7 +979,7 @@
   {
    "no": "6",
    "name": "今宮 健太",
-   "kana": "",
+   "kana": "いまみや・けんた",
    "en": "Kenta Imamiya",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -998,7 +998,7 @@
   {
    "no": "7",
    "name": "中村 晃",
-   "kana": "",
+   "kana": "なかむら・あきら",
    "en": "Akira Nakamura",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -1017,7 +1017,7 @@
   {
    "no": "8",
    "name": "牧原 大成",
-   "kana": "",
+   "kana": "まきはら・たいせい",
    "en": "Taisei Makihara",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -1036,7 +1036,7 @@
   {
    "no": "24",
    "name": "栗原 陵矢",
-   "kana": "",
+   "kana": "くりはら・りょうや",
    "en": "Ryoya Kurihara",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -1055,7 +1055,7 @@
   {
    "no": "25",
    "name": "庄子 雄大",
-   "kana": "",
+   "kana": "しょうじ・ゆうだい",
    "en": "Yudai Shoji",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -1074,7 +1074,7 @@
   {
    "no": "33",
    "name": "廣瀨 隆太",
-   "kana": "",
+   "kana": "ひろせ・りゅうた",
    "en": "Ryuta Hirose",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -1093,7 +1093,7 @@
   {
    "no": "36",
    "name": "イヒネ イツア",
-   "kana": "",
+   "kana": "おがた・しゅうと",
    "en": "",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -1112,7 +1112,7 @@
   {
    "no": "43",
    "name": "井上 朋也",
-   "kana": "",
+   "kana": "ほくと",
    "en": "Tomoya Inoue",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -1131,7 +1131,7 @@
   {
    "no": "46",
    "name": "宇野 真仁朗",
-   "kana": "",
+   "kana": "うの・しんじろう",
    "en": "Shinjiro Uno",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -1150,7 +1150,7 @@
   {
    "no": "52",
    "name": "秋広 優人",
-   "kana": "",
+   "kana": "あきひろ・ゆうと",
    "en": "Yuto Akihiro",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -1169,7 +1169,7 @@
   {
    "no": "56",
    "name": "髙橋 隆慶",
-   "kana": "",
+   "kana": "たかはし・たかのり",
    "en": "Takanori Takahashi",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -1188,7 +1188,7 @@
   {
    "no": "67",
    "name": "石見 颯真",
-   "kana": "",
+   "kana": "いしみ・そうま",
    "en": "Soma Iwami",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -1207,7 +1207,7 @@
   {
    "no": "99",
    "name": "野村 勇",
-   "kana": "",
+   "kana": "のむら・いさみ",
    "en": "Isami Nomura",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -1226,7 +1226,7 @@
   {
    "no": "3",
    "name": "近藤 健介",
-   "kana": "",
+   "kana": "こんどう・けんすけ",
    "en": "Kensuke Kondo",
    "pos": "外野手",
    "pos_en": "outfielder",
@@ -1245,7 +1245,7 @@
   {
    "no": "9",
    "name": "柳田 悠岐",
-   "kana": "",
+   "kana": "やなぎた・ゆうき",
    "en": "Yuki Yanagita",
    "pos": "外野手",
    "pos_en": "outfielder",
@@ -1264,7 +1264,7 @@
   {
    "no": "23",
    "name": "周東 佑京",
-   "kana": "",
+   "kana": "しゅうとう・うきょう",
    "en": "Ukyo Shuto",
    "pos": "外野手",
    "pos_en": "outfielder",
@@ -1283,7 +1283,7 @@
   {
    "no": "31",
    "name": "正木 智也",
-   "kana": "",
+   "kana": "まさき・ともや",
    "en": "Tomoya Masaki",
    "pos": "外野手",
    "pos_en": "outfielder",
@@ -1302,7 +1302,7 @@
   {
    "no": "32",
    "name": "柳町 達",
-   "kana": "",
+   "kana": "やなぎまち・たつる",
    "en": "Tatsuru Yanagimachi",
    "pos": "外野手",
    "pos_en": "outfielder",
@@ -1321,7 +1321,7 @@
   {
    "no": "44",
    "name": "笹川 吉康",
-   "kana": "",
+   "kana": "ささがわ・よしやす",
    "en": "Yoshiyasu Sasagawa",
    "pos": "外野手",
    "pos_en": "outfielder",
@@ -1340,7 +1340,7 @@
   {
    "no": "57",
    "name": "緒方 理貢",
-   "kana": "",
+   "kana": "おがた・りく",
    "en": "Riku Ogata",
    "pos": "外野手",
    "pos_en": "outfielder",
@@ -1359,7 +1359,7 @@
   {
    "no": "61",
    "name": "川村 友斗",
-   "kana": "",
+   "kana": "かわむら・ゆうと",
    "en": "Yuto Kawamura",
    "pos": "外野手",
    "pos_en": "outfielder",
@@ -1378,7 +1378,7 @@
   {
    "no": "77",
    "name": "山本 恵大",
-   "kana": "",
+   "kana": "やまもと・けいた",
    "en": "Keita Yamamoto",
    "pos": "外野手",
    "pos_en": "outfielder",
@@ -1397,7 +1397,7 @@
   {
    "no": "120",
    "name": "長谷川 威展",
-   "kana": "",
+   "kana": "はせがわ・たけひろ",
    "en": "Takehiro Hasegawa",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1416,7 +1416,7 @@
   {
    "no": "126",
    "name": "宮里 優吾",
-   "kana": "",
+   "kana": "みやさと・ゆうわ",
    "en": "Yugo Miyazato",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1435,7 +1435,7 @@
   {
    "no": "128",
    "name": "河野 伸一朗",
-   "kana": "",
+   "kana": "かわの・しんいちろう",
    "en": "Shinichiro Kono",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1454,7 +1454,7 @@
   {
    "no": "132",
    "name": "川口 冬弥",
-   "kana": "",
+   "kana": "かわぐち・とうや",
    "en": "Toya Kawaguchi",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1473,7 +1473,7 @@
   {
    "no": "134",
    "name": "村田 賢一",
-   "kana": "",
+   "kana": "むらた・けんいち",
    "en": "Kenichi Murata",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1492,7 +1492,7 @@
   {
    "no": "137",
    "name": "津嘉山 憲志郎",
-   "kana": "",
+   "kana": "つかやま・けんしろう",
    "en": "Kenshiro Tsukayama",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1511,7 +1511,7 @@
   {
    "no": "138",
    "name": "相原 雄太",
-   "kana": "",
+   "kana": "あいはら・ゆうた",
    "en": "Yuta Aihara",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1530,7 +1530,7 @@
   {
    "no": "139",
    "name": "井﨑 燦志郎",
-   "kana": "",
+   "kana": "いざき・さんしろう",
    "en": "Sanshiro Izaki",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1549,7 +1549,7 @@
   {
    "no": "140",
    "name": "岡田 皓一朗",
-   "kana": "",
+   "kana": "おかだ・こういちろう",
    "en": "Koichiro Okada",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1568,7 +1568,7 @@
   {
    "no": "141",
    "name": "澤柳 亮太郎",
-   "kana": "",
+   "kana": "さわやなぎ・りょうたろう",
    "en": "Ryotaro Sawayanagi",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1587,7 +1587,7 @@
   {
    "no": "145",
    "name": "ハモンド",
-   "kana": "",
+   "kana": "はもんど",
    "en": "",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1606,7 +1606,7 @@
   {
    "no": "146",
    "name": "大矢 琉晟",
-   "kana": "",
+   "kana": "おおや・りゅうせい",
    "en": "Ryusei Oya",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1625,7 +1625,7 @@
   {
    "no": "148",
    "name": "山崎 琢磨",
-   "kana": "",
+   "kana": "やまさき・たくま",
    "en": "Takuma Yamazaki",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1644,7 +1644,7 @@
   {
    "no": "149",
    "name": "熊谷 太雅",
-   "kana": "",
+   "kana": "くまがい・たいが",
    "en": "Taiga Kumagai",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1663,7 +1663,7 @@
   {
    "no": "152",
    "name": "塩士 暖",
-   "kana": "",
+   "kana": "しおじ・だん",
    "en": "Dan Shioji",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1682,7 +1682,7 @@
   {
    "no": "155",
    "name": "長﨑 蓮汰",
-   "kana": "",
+   "kana": "ながさき・れんた",
    "en": "Renta Nagasaki",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1701,7 +1701,7 @@
   {
    "no": "157",
    "name": "田上 奏大",
-   "kana": "",
+   "kana": "たのうえ・そうた",
    "en": "Sota Tanoue",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1720,7 +1720,7 @@
   {
    "no": "160",
    "name": "長水 啓眞",
-   "kana": "",
+   "kana": "ながみず・けいしん",
    "en": "Keishin Nagamizu",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1739,7 +1739,7 @@
   {
    "no": "161",
    "name": "内野 海斗",
-   "kana": "",
+   "kana": "うちの・かいと",
    "en": "Kaito Uchino",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1758,7 +1758,7 @@
   {
    "no": "162",
    "name": "岡植 純平",
-   "kana": "",
+   "kana": "おかうえ・じゅんぺい",
    "en": "Junpei Okaue",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1777,7 +1777,7 @@
   {
    "no": "163",
    "name": "佐々木 明都",
-   "kana": "",
+   "kana": "ささき・あきと",
    "en": "Akito Sasaki",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1796,7 +1796,7 @@
   {
    "no": "169",
    "name": "飛田 悠成",
-   "kana": "",
+   "kana": "とびた・ゆうせい",
    "en": "Yusei Tobita",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1815,7 +1815,7 @@
   {
    "no": "176",
    "name": "サルディ",
-   "kana": "",
+   "kana": "ダリオ・サルディ",
    "en": "",
    "pos": "投手",
    "pos_en": "pitcher",
@@ -1834,7 +1834,7 @@
   {
    "no": "125",
    "name": "大友 宗",
-   "kana": "",
+   "kana": "おおとも・そう",
    "en": "So Otomo",
    "pos": "捕手",
    "pos_en": "catcher",
@@ -1853,7 +1853,7 @@
   {
    "no": "130",
    "name": "牧原 巧汰",
-   "kana": "",
+   "kana": "まきはら・こうた",
    "en": "Kota Makihara",
    "pos": "捕手",
    "pos_en": "catcher",
@@ -1872,7 +1872,7 @@
   {
    "no": "133",
    "name": "池田 栞太",
-   "kana": "",
+   "kana": "いけだ・かんた",
    "en": "Kanta Ikeda",
    "pos": "捕手",
    "pos_en": "catcher",
@@ -1891,7 +1891,7 @@
   {
    "no": "171",
    "name": "盛島 稜大",
-   "kana": "",
+   "kana": "もりしま・りょうた",
    "en": "Ryota Morishima",
    "pos": "捕手",
    "pos_en": "catcher",
@@ -1910,7 +1910,7 @@
   {
    "no": "121",
    "name": "ザイレン",
-   "kana": "",
+   "kana": "ざいれん",
    "en": "",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -1929,7 +1929,7 @@
   {
    "no": "122",
    "name": "藤野 恵音",
-   "kana": "",
+   "kana": "ふじの・けいお",
    "en": "Keito Fujino",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -1948,7 +1948,7 @@
   {
    "no": "124",
    "name": "桑原 秀侍",
-   "kana": "",
+   "kana": "くわはら・しゅうじ",
    "en": "Shuji Kuwahara",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -1967,7 +1967,7 @@
   {
    "no": "127",
    "name": "広瀬 結煌",
-   "kana": "",
+   "kana": "ひろせ・ゆうき",
    "en": "Yuki Hirose",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -1986,7 +1986,7 @@
   {
    "no": "129",
    "name": "佐倉 侠史朗",
-   "kana": "",
+   "kana": "さくら・きょうしろう",
    "en": "Kyoshiro Sakura",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -2005,7 +2005,7 @@
   {
    "no": "131",
    "name": "中澤 恒貴",
-   "kana": "",
+   "kana": "なかざわ・こうき",
    "en": "Koki Nakazawa",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -2024,7 +2024,7 @@
   {
    "no": "144",
    "name": "江崎 歩",
-   "kana": "",
+   "kana": "えざき・あゆむ",
    "en": "Ayumu Ezaki",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -2043,7 +2043,7 @@
   {
    "no": "150",
    "name": "大橋 令和",
-   "kana": "",
+   "kana": "おおはし・れお",
    "en": "Reo Ohashi",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -2062,7 +2062,7 @@
   {
    "no": "159",
    "name": "山下 恭吾",
-   "kana": "",
+   "kana": "やました・きょうご",
    "en": "Kyogo Yamashita",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -2081,7 +2081,7 @@
   {
    "no": "170",
    "name": "西尾 歩真",
-   "kana": "",
+   "kana": "にしお・あゆま",
    "en": "Ayuma Nishio",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -2100,7 +2100,7 @@
   {
    "no": "174",
    "name": "モレノ",
-   "kana": "",
+   "kana": "ジョナサン・モレノ",
    "en": "",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -2119,7 +2119,7 @@
   {
    "no": "175",
    "name": "アルモンテ",
-   "kana": "",
+   "kana": "デービッド・アルモンテ",
    "en": "",
    "pos": "内野手",
    "pos_en": "infielder",
@@ -2138,7 +2138,7 @@
   {
    "no": "123",
    "name": "大泉 周也",
-   "kana": "",
+   "kana": "おおいずみ・しゅうや",
    "en": "Shuya Oizumi",
    "pos": "外野手",
    "pos_en": "outfielder",
@@ -2157,7 +2157,7 @@
   {
    "no": "143",
    "name": "漁府 輝羽",
-   "kana": "",
+   "kana": "ぎょふ・こうは",
    "en": "Ko Ryobu",
    "pos": "外野手",
    "pos_en": "outfielder",
@@ -2176,7 +2176,7 @@
   {
    "no": "147",
    "name": "木下 勇人",
-   "kana": "",
+   "kana": "きのした・はやと",
    "en": "Hayato Kinoshita",
    "pos": "外野手",
    "pos_en": "outfielder",
@@ -2195,7 +2195,7 @@
   {
    "no": "151",
    "name": "鈴木 貴大",
-   "kana": "",
+   "kana": "すずき・たかひろ",
    "en": "Takahiro Suzuki",
    "pos": "外野手",
    "pos_en": "outfielder",
@@ -2214,7 +2214,7 @@
   {
    "no": "154",
    "name": "生海",
-   "kana": "",
+   "kana": "いくみ",
    "en": "Ikumi",
    "pos": "外野手",
    "pos_en": "outfielder",
@@ -2233,7 +2233,7 @@
   {
    "no": "158",
    "name": "エミール",
-   "kana": "",
+   "kana": "えみーる",
    "en": "",
    "pos": "外野手",
    "pos_en": "outfielder",
@@ -2252,7 +2252,7 @@
   {
    "no": "166",
    "name": "重松 凱人",
-   "kana": "",
+   "kana": "しげまつ・かいと",
    "en": "Kaito Shigematsu",
    "pos": "外野手",
    "pos_en": "outfielder",
@@ -2271,7 +2271,7 @@
   {
    "no": "168",
    "name": "佐藤 航太",
-   "kana": "",
+   "kana": "さとう・こうた",
    "en": "Kota Sato",
    "pos": "外野手",
    "pos_en": "outfielder",
@@ -2290,7 +2290,7 @@
   {
    "no": "173",
    "name": "オスーナ",
-   "kana": "",
+   "kana": "ホセ・オスーナ",
    "en": "",
    "pos": "外野手",
    "pos_en": "outfielder",
