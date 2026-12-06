@@ -209,7 +209,24 @@ body.lock{overflow:hidden}
 #lesson.full .how{margin:0 0 4px;font-size:15px}
 .fitcol{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;min-height:0}
 .fitcol2{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:6px;min-height:0}
-.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;min-height:0}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:minmax(0,1fr);gap:20px;min-height:0}
+.rleft .pic{min-height:70px}
+.rleft .pic svg{max-height:100%}
+/* せまい ときは つめる（fitBox が つける） */
+#lesson.full.t1{gap:5px;padding-top:6px;padding-bottom:6px}
+#lesson.full.t1 .stp{min-height:30px;font-size:13px}
+#lesson.full.t1 .guide #gTxt{font-size:15px}
+#lesson.full.t1 .guide .cond{font-size:22px}
+#lesson.full.t1 .col,#lesson.full.t1 .fitcol,#lesson.full.t1 .fitcol2{gap:5px}
+#lesson.full.t1 .bub{padding:5px 10px}
+#lesson.full.t1 .chip,#lesson.full.t1 .big{min-height:36px;padding-top:2px;padding-bottom:2px}
+#lesson.full.t1 .mic{width:68px;height:68px}
+#lesson.full.t1 .mic svg{width:32px;height:32px}
+#lesson.full.t1 .msg{min-height:26px;font-size:18px}
+#lesson.full.t1 .heardt{min-height:16px;font-size:12px}
+#lesson.full.t2 .how{display:none}
+#lesson.full.t2 .bub .bq{font-size:20px}
+#lesson.full.t2 .heardt:empty{display:none}
 .col{min-height:0;display:flex;flex-direction:column;gap:8px}
 .wait{color:var(--sub);font-size:18px}
 #lesson.full .nextbar{margin:0;gap:10px;align-items:center}
@@ -1068,6 +1085,16 @@ if(b.dataset.step!=null){L.si=+b.dataset.step;return renderStep()}
 if(a==='mic')return listen(b,$('lHeard'),x=>L.heard&&L.heard(x));
 if(a&&typeof L[a]==='function')return L[a]();
 if(L.h)L.h(b)});
+/* もじが わくから でないように：ちいさく する */
+const FITSEL='#lesson button,#lesson .bub,#lesson .j,#lesson .w,#lesson .who2,#lesson #gTxt,#lesson .sline,#lesson .msg,.sta .u,.sta .t,.sta .j,.tiles button,nav button';
+const shrink=e=>{if(!e.isConnected||!e.offsetWidth)return;e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize),n=0;while(n<14&&f>9&&(e.scrollWidth>e.clientWidth+1||(getComputedStyle(e).overflowY!=='visible'&&e.scrollHeight>e.clientHeight+1))){f*=.92;e.style.fontSize=f.toFixed(1)+'px';n++}};
+const lbOver=()=>{const lb=$('lb');if(!lb)return false;const lim=Math.min(lb.getBoundingClientRect().bottom,innerHeight)+1;return [...lb.querySelectorAll('button,.msg,.heardt,.mic')].some(x=>x.offsetWidth&&x.getBoundingClientRect().bottom>lim)};
+let fitT=0;
+const fitAll=()=>{cancelAnimationFrame(fitT);fitT=requestAnimationFrame(()=>{fitObs.disconnect();try{const ls=$('lesson');if(ls&&ls.classList.contains('full')){ls.classList.remove('t1','t2');if(lbOver()){ls.classList.add('t1');if(lbOver())ls.classList.add('t2')}}document.querySelectorAll(FITSEL).forEach(shrink)}finally{fitObs.observe(document.body,{childList:true,subtree:true,characterData:true})}})};
+const fitObs=new MutationObserver(fitAll);
+fitObs.observe(document.body,{childList:true,subtree:true,characterData:true});
+addEventListener('resize',fitAll);addEventListener('orientationchange',fitAll);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
 /* start */
 const start=d=>{try{const v=d&&d.runs!=null?d:JSON.parse(localStorage.getItem('nyEigo')||'null');if(v&&Array.isArray(v.heard))S={runs:+v.runs||0,heard:v.heard.filter(a=>ART[a]),spelled:+v.spelled||0,said:+v.said||0,lp:Array.isArray(v.lp)?v.lp.map(x=>x&&Array.isArray(x.s)?{s:x.s.filter(y=>typeof y==='string'),st:+x.st||0,c:!!x.c}:null):[]}}catch(e){}score();drawCards();runner();strikes();newQ(false);newS();newV();drawMap();drawZ();drawH()};
 window.claude?.hot?.snapshot?.(()=>S);
