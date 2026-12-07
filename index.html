@@ -797,6 +797,7 @@ ART.thanks=kidB('<path d="M47 44L30 50M73 44L90 50" stroke="#f8f8f6" stroke-widt
 ART.bye=`<g transform="translate(-26 0)">${kidB(WAVE)}</g><g transform="translate(58 36) scale(.52)">${ART.train}</g><path d="M46 58H58M44 64H56" stroke="#9fb3c8" stroke-width="2" stroke-linecap="round"/>`;
 {let r='';for(let a=-170;a<=-10;a+=20){const t=a*Math.PI/180;r+=`<path d="M${60+31*Math.cos(t)} ${58+31*Math.sin(t)}L${60+42*Math.cos(t)} ${58+42*Math.sin(t)}"/>`}
 ART.sun=`<rect width="120" height="90" rx="8" fill="#ffe9c7"/><g stroke="#ffb703" stroke-width="4" stroke-linecap="round">${r}</g><circle cx="60" cy="58" r="24" fill="#ffb703"/><rect y="60" width="120" height="30" fill="#4aa94f"/><rect y="60" width="120" height="4" fill="#7a6a5a"/>`}
+ART.seeyou=ART.wave;/* see you（またね）。え が できるまで てを ふる え */
 /* スポーツ */
 ART.baseball=ART.bat+`<g transform="translate(66 42) scale(.42)">${ART.ball}</g>`;
 ART.soccer=SH(82,30)+'<circle cx="60" cy="44" r="30" fill="#fff" stroke="#222" stroke-width="2"/><path d="M60 32L71 40L67 53H53L49 40Z" fill="#222"/><path d="M60 32V15M71 40L87 34M67 53L77 68M53 53L43 68M49 40L33 34" stroke="#222" stroke-width="2"/><path d="M53 15Q60 13 67 15L60 20Z M86 30L90 42L84 40Z M30 42L34 30L36 40Z" fill="#222"/>';
@@ -819,7 +820,7 @@ const pic=(p,zoom)=>{if(p.startsWith('x:'))return xPic(p.slice(2));const pk=p.st
 const YN=[['yes','yeah','yep','no','nope']];
 const LES=[
 {u:'Hello!',t:'あいさつ',
-w:[{w:'hello',j:'こんにちは',k:'ハロー',a:'wave'},{w:'good morning',j:'おはよう',k:'グッド モーニング',a:'sun'},{w:'goodbye',j:'さようなら',k:'グッバイ',a:'bye'},{w:'see you',j:'またね',k:'シー ユー',a:'bye'},{w:'thank you',j:'ありがとう',k:'サンキュー',a:'thanks'}],
+w:[{w:'hello',j:'こんにちは',k:'ハロー',a:'wave'},{w:'good morning',j:'おはよう',k:'グッド モーニング',a:'sun'},{w:'goodbye',j:'さようなら',k:'グッバイ',a:'bye'},{w:'see you',j:'またね',k:'シー ユー',a:'seeyou'},{w:'thank you',j:'ありがとう',k:'サンキュー',a:'thanks'}],
 ph:[{e:"Hello! I'm Hayabusa.",j:'こんにちは！ ぼくは はやぶさ。',a:'v:Hayabusa'},{e:"Hello! I'm Hitachi.",j:'こんにちは！ わたしは ひたち。',a:'train'},{e:'Nice to meet you.',j:'はじめまして。',a:'wave'},{e:'Goodbye. See you.',j:'さようなら。またね。',a:'bye'},{e:'Thank you!',j:'ありがとう！',a:'thanks'}],
 sp:[{e:'Hello!',j:'こんにちは！',p:'wave',n:[['hello','hi','hey','hallo','halo']]},{e:"I'm SOUMA.",j:'そうまです。',p:'hawks',n:[["i'm",'im','i am','my name','name','souma','soma','sohma','sooma']]},{e:'Goodbye! See you!',j:'さようなら！ またね！',p:'bye',n:[['bye','goodbye','see']]}],
 k:[{p:'wave',ja:'あいさつは「ハロー」。いって みよう。',q:'Hello!',a:'Hello!',n:[['hello','hi','hey','hallo','halo']],h:'「ハロー」って げんきに いおう。'},
