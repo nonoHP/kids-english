@@ -47,7 +47,7 @@
 "basketball": "w_basketball",
 "tennis": "w_tennis",
 "swim": "w_swim",
-"train": "w_train",
+"train": "v_v15",
 "e:🏐": "w_volleyball",
 "e:🏓": "w_table_tennis",
 "e:🏃": "w_running",
@@ -525,5 +525,12 @@
 "e:💃": "w_dance",
 "e:⛸️": "w_skate",
 "e:🧗": "w_climb",
-"e:🕊️": "w_fly"
+"e:🕊️": "w_fly",
+"v0": "v_v0",
+"v2": "v_v2",
+"v12": "v_v12",
+"v15": "v_v15",
+"v100": "v_v100",
+"v6": "v_v6",
+"v97": "v_v97"
 }
