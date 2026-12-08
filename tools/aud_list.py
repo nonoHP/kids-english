@@ -18,7 +18,13 @@ col=r'''window.__AUDLIST=()=>{const out=new Map();const PV=['am_puck','am_liam',
   (U.li||[]).forEach(x=>x.lines.forEach(l=>add(l.t,VOF(l.w))));if(U.rp)U.rp.turns.forEach(x=>{if(x.c!=null)add(x.c,VOF(U.rp.who));else add(x.me,NV)})});
  ['Hi, SOUMA!','Hello, SOUMA!','Good morning, SOUMA!','Great!','Nice!','Good job!','Cool!','Wow!','See you, SOUMA!'].forEach(t=>{['kid','teacher','staff','mom'].forEach(c=>add(t,VOF(c)));PV.forEach(v=>add(t,v))});
  ['Hi!','See you!','Great job, SOUMA!','Hawks win! Great job, SOUMA!','Nice game, SOUMA!','Great talk!'].forEach(t=>add(t,NV));
+ /* おとと もじ：データの なかの えいたんごを ぜんぶ（よみかえ oW も）、もじ A〜Z・a〜z */
+ const walk=x=>{if(typeof x==='string'){if(/^[A-Za-z][A-Za-z' -]*$/.test(x)){add(x,NV);try{add(oW(x),NV)}catch(e){}}}else if(Array.isArray(x))x.forEach(walk);else if(x&&typeof x==='object')Object.values(x).forEach(walk)};
+ LES.forEach(U=>{if(U.oto)walk(U.oto)});'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(c=>{add(c,NV);add(c.toLowerCase(),NV)});
+ EXTRA.forEach(x=>add(x.t,x.v));for(let d=1;d<=365;d++)add(`Day ${d} clear! Great job, SOUMA!`,NV);
  return [...out.values()]};'''
+# てんけんで みつかった ぬけ（tools/aud_extra.json）も いれる
+col=col.replace('window.__AUDLIST=()=>{','window.__AUDLIST=()=>{const EXTRA='+open(os.path.join(T,'aud_extra.json'),encoding='utf-8').read()+';',1)
 s=s.replace('/* start */',col+'/* start */',1)
 import tempfile,pathlib
 tp=os.path.join(tempfile.gettempdir(),'t_aud.html');open(tp,'w',encoding='utf-8').write(s.replace('<head>','<head><base href="'+pathlib.Path(R).as_uri()+'/">',1))

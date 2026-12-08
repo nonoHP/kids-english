@@ -4,7 +4,7 @@
   "season": 2026,
   "roster_source": "https://npb.jp/bis/teams/rst_h.html",
   "collected": "2026-12-04",
-  "note": "背番号・生年月日・身長・体重・投げ打ちはNPB公式。読み・英語表記・ひとことは Wikipedia 要約をもとに agy（Gemini）が作成。未確認の項目あり。kana は NPB 公式の選手ページの読み（2026-12-05 取得。監督のみ手入力）"
+  "note": "背番号・生年月日・身長・体重・投げ打ちはNPB公式。読み・英語表記・ひとことは Wikipedia 要約をもとに agy（Gemini）が作成。未確認の項目あり。kana は NPB 公式の選手ページの読み（2026-12-05 取得。監督のみ手入力）。2026-12-08：ウィキペディアで他球団へ移った・引退した12人を外した（東浜・岩井・大江・尾形・嶺井・井上朋也・緒方・長谷川・牧原巧汰・中村晃・佐藤航太・桑原）。NPBの名簿には移籍前の行が残っていた"
  },
  "players": [
   {
@@ -122,25 +122,6 @@
    "wiki_url": ""
   },
   {
-   "no": "16",
-   "name": "東浜 巨",
-   "kana": "ひがしはま・なお",
-   "en": "Nao Higashihama",
-   "pos": "投手",
-   "pos_en": "pitcher",
-   "ikusei": false,
-   "born": "1990.06.20",
-   "height_cm": "182",
-   "weight_kg": "81",
-   "throws": "右",
-   "bats": "右",
-   "from": "沖縄県中頭郡与那城町",
-   "fact_ja": "沖縄県出身で、右なげ右うちのとうしゅだよ。",
-   "fact_en": "He is from Okinawa and is a right-handed pitcher.",
-   "source": "wiki",
-   "wiki_url": "https://ja.wikipedia.org/wiki/%E6%9D%B1%E6%B5%9C%E5%B7%A8"
-  },
-  {
    "no": "17",
    "name": "張 峻ウェイ",
    "kana": "ちゃん・じゅんうぇい",
@@ -255,25 +236,6 @@
    "wiki_url": "https://ja.wikipedia.org/wiki/%E9%88%B4%E6%9C%A8%E8%B1%AA%E5%A4%AA"
   },
   {
-   "no": "27",
-   "name": "岩井 俊介",
-   "kana": "いわい・しゅんすけ",
-   "en": "Shunsuke Iwai",
-   "pos": "投手",
-   "pos_en": "pitcher",
-   "ikusei": false,
-   "born": "2001.07.30",
-   "height_cm": "181",
-   "weight_kg": "93",
-   "throws": "右",
-   "bats": "右",
-   "from": "愛知県高浜市",
-   "fact_ja": "愛知県高浜市出身で、右なげ右うちのとうしゅだよ。",
-   "fact_en": "He is from Aichi and is a right-handed pitcher.",
-   "source": "wiki",
-   "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B2%A9%E4%BA%95%E4%BF%8A%E4%BB%8B"
-  },
-  {
    "no": "28",
    "name": "安德 駿",
    "kana": "あんとく・しゅん",
@@ -291,25 +253,6 @@
    "fact_en": "He is from Fukuoka and is a right-handed pitcher.",
    "source": "wiki",
    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%AE%89%E5%BE%B7%E9%A7%BF"
-  },
-  {
-   "no": "29",
-   "name": "大江 竜聖",
-   "kana": "おおえ・りゅうせい",
-   "en": "Ryusei Oe",
-   "pos": "投手",
-   "pos_en": "pitcher",
-   "ikusei": false,
-   "born": "1999.01.15",
-   "height_cm": "173",
-   "weight_kg": "79",
-   "throws": "左",
-   "bats": "左",
-   "from": "神奈川県座間市",
-   "fact_ja": "神奈川県座間市出身で、左なげ左うちのとうしゅだよ。",
-   "fact_en": "He is from Kanagawa and is a left-handed pitcher.",
-   "source": "wiki",
-   "wiki_url": "https://ja.wikipedia.org/wiki/%E5%A4%A7%E6%B1%9F%E7%AB%9C%E8%81%96"
   },
   {
    "no": "30",
@@ -367,25 +310,6 @@
    "fact_en": "He is from Cuba and throws left, bats both ways.",
    "source": "wiki",
    "wiki_url": "https://ja.wikipedia.org/wiki/%E3%83%AA%E3%83%90%E3%83%B3%E3%83%BB%E3%83%A2%E3%82%A4%E3%83%8D%E3%83%AD"
-  },
-  {
-   "no": "39",
-   "name": "尾形 崇斗",
-   "kana": "やまもと・ゆうだい",
-   "en": "Yudai Yamamoto",
-   "pos": "投手",
-   "pos_en": "catcher",
-   "ikusei": false,
-   "born": "1999.05.15",
-   "height_cm": "182",
-   "weight_kg": "90",
-   "throws": "右",
-   "bats": "左",
-   "from": "",
-   "fact_ja": "おおさかふ しゅっしんの キャッチャー。みぎなげ みぎうち。",
-   "fact_en": "This catcher from Osaka throws right and bats right.",
-   "source": "wiki",
-   "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B0%BE%E5%BD%A2%E5%B4%87%E6%96%97"
   },
   {
    "no": "40",
@@ -458,8 +382,8 @@
    "throws": "右",
    "bats": "右",
    "from": "",
-   "fact_ja": "おおさかふ しゅっしん。ないやも がいやも まもれるよ。",
-   "fact_en": "He is from Osaka and plays infield and outfield.",
+   "fact_ja": "しんちょう180センチの、みぎなげ みぎうちの とうしゅだよ。",
+   "fact_en": "He is a right-handed pitcher.",
    "source": "wiki",
    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%A4%A7%E5%B1%B1%E5%8C%97%E6%96%97"
   },
@@ -806,25 +730,6 @@
    "wiki_url": "https://ja.wikipedia.org/wiki/%E6%B8%A1%E9%82%89%E9%99%B8"
   },
   {
-   "no": "12",
-   "name": "嶺井 博希",
-   "kana": "みねい・ひろき",
-   "en": "Hiroki Minei",
-   "pos": "捕手",
-   "pos_en": "catcher",
-   "ikusei": false,
-   "born": "1991.06.04",
-   "height_cm": "176",
-   "weight_kg": "87",
-   "throws": "右",
-   "bats": "右",
-   "from": "沖縄県",
-   "fact_ja": "おきなわけん しゅっしんの キャッチャー。みぎなげ みぎうち。",
-   "fact_en": "This catcher from Okinawa throws right and bats right.",
-   "source": "wiki",
-   "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B6%BA%E4%BA%95%E5%8D%9A%E5%B8%8C"
-  },
-  {
    "no": "39",
    "name": "山本 祐大",
    "kana": "やまもと・ゆうだい",
@@ -996,25 +901,6 @@
    "wiki_url": "https://ja.wikipedia.org/wiki/%E4%BB%8A%E5%AE%AE%E5%81%A5%E5%A4%AA"
   },
   {
-   "no": "7",
-   "name": "中村 晃",
-   "kana": "なかむら・あきら",
-   "en": "Akira Nakamura",
-   "pos": "内野手",
-   "pos_en": "infielder",
-   "ikusei": false,
-   "born": "1989.11.05",
-   "height_cm": "175",
-   "weight_kg": "81",
-   "throws": "左",
-   "bats": "左",
-   "from": "埼玉県",
-   "fact_ja": "さいたまけん しゅっしん。ひだりなげ ひだりうちの せんしゅ。",
-   "fact_en": "He is from Saitama and throws and bats left.",
-   "source": "wiki",
-   "wiki_url": "https://ja.wikipedia.org/wiki/%E4%B8%AD%E6%9D%91%E6%99%83_(%E9%87%8E%E7%90%83)"
-  },
-  {
    "no": "8",
    "name": "牧原 大成",
    "kana": "まきはら・たいせい",
@@ -1108,25 +994,6 @@
    "fact_en": "He is an infielder from Nagoya in Aichi.",
    "source": "wiki",
    "wiki_url": "https://ja.wikipedia.org/wiki/%E3%82%A4%E3%83%92%E3%83%8D%E3%83%BB%E3%82%A4%E3%83%84%E3%82%A2"
-  },
-  {
-   "no": "43",
-   "name": "井上 朋也",
-   "kana": "ほくと",
-   "en": "Tomoya Inoue",
-   "pos": "内野手",
-   "pos_en": "infielder",
-   "ikusei": false,
-   "born": "2003.01.28",
-   "height_cm": "182",
-   "weight_kg": "91",
-   "throws": "右",
-   "bats": "右",
-   "from": "",
-   "fact_ja": "おおさかふ しゅっしん。ないやも がいやも まもれるよ。",
-   "fact_en": "He is from Osaka and plays infield and outfield.",
-   "source": "wiki",
-   "wiki_url": "https://ja.wikipedia.org/wiki/%E4%BA%95%E4%B8%8A%E6%9C%8B%E4%B9%9F"
   },
   {
    "no": "46",
@@ -1338,25 +1205,6 @@
    "wiki_url": "https://ja.wikipedia.org/wiki/%E7%AC%B9%E5%B7%9D%E5%90%89%E5%BA%B7"
   },
   {
-   "no": "57",
-   "name": "緒方 理貢",
-   "kana": "おがた・りく",
-   "en": "Riku Ogata",
-   "pos": "外野手",
-   "pos_en": "outfielder",
-   "ikusei": false,
-   "born": "1998.09.22",
-   "height_cm": "175",
-   "weight_kg": "71",
-   "throws": "右",
-   "bats": "左",
-   "from": "宮崎県",
-   "fact_ja": "みやざきけん しゅっしん。がいやも ないやも まもれるよ。",
-   "fact_en": "He is from Miyazaki and plays outfield and infield.",
-   "source": "wiki",
-   "wiki_url": "https://ja.wikipedia.org/wiki/%E7%B7%92%E6%96%B9%E7%90%86%E8%B2%A2"
-  },
-  {
    "no": "61",
    "name": "川村 友斗",
    "kana": "かわむら・ゆうと",
@@ -1393,25 +1241,6 @@
    "fact_en": "This outfielder from Tokyo throws right and bats left.",
    "source": "wiki",
    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B1%B1%E6%9C%AC%E6%81%B5%E5%A4%A7"
-  },
-  {
-   "no": "120",
-   "name": "長谷川 威展",
-   "kana": "はせがわ・たけひろ",
-   "en": "Takehiro Hasegawa",
-   "pos": "投手",
-   "pos_en": "pitcher",
-   "ikusei": true,
-   "born": "1999.08.09",
-   "height_cm": "178",
-   "weight_kg": "88",
-   "throws": "左",
-   "bats": "左",
-   "from": "埼玉県",
-   "fact_ja": "さいたまけん しゅっしんの ピッチャー。ひだりなげ ひだりうち。",
-   "fact_en": "This pitcher from Saitama throws left and bats left.",
-   "source": "wiki",
-   "wiki_url": "https://ja.wikipedia.org/wiki/%E9%95%B7%E8%B0%B7%E5%B7%9D%E5%A8%81%E5%B1%95"
   },
   {
    "no": "126",
@@ -1851,25 +1680,6 @@
    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%A4%A7%E5%8F%8B%E5%AE%97"
   },
   {
-   "no": "130",
-   "name": "牧原 巧汰",
-   "kana": "まきはら・こうた",
-   "en": "Kota Makihara",
-   "pos": "捕手",
-   "pos_en": "catcher",
-   "ikusei": true,
-   "born": "2002.07.13",
-   "height_cm": "176",
-   "weight_kg": "81",
-   "throws": "右",
-   "bats": "左",
-   "from": "神奈川県",
-   "fact_ja": "かながわしゅっしん、みぎなげひだりうちのほしゅだよ。",
-   "fact_en": "He is a catcher from Kanagawa who throws right and bats left.",
-   "source": "wiki",
-   "wiki_url": "https://ja.wikipedia.org/wiki/%E7%89%A7%E5%8E%9F%E5%B7%A7%E6%B1%B0"
-  },
-  {
    "no": "133",
    "name": "池田 栞太",
    "kana": "いけだ・かんた",
@@ -1944,25 +1754,6 @@
    "fact_en": "He is an infielder from Fukuoka who throws and bats right.",
    "source": "wiki",
    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%97%A4%E9%87%8E%E6%81%B5%E9%9F%B3"
-  },
-  {
-   "no": "124",
-   "name": "桑原 秀侍",
-   "kana": "くわはら・しゅうじ",
-   "en": "Shuji Kuwahara",
-   "pos": "内野手",
-   "pos_en": "infielder",
-   "ikusei": true,
-   "born": "2002.05.29",
-   "height_cm": "176",
-   "weight_kg": "79",
-   "throws": "右",
-   "bats": "右",
-   "from": "熊本県",
-   "fact_ja": "くまもとしゅっしん。とうしゅからないやしゅになったよ。",
-   "fact_en": "He is from Kumamoto and changed from pitcher to infielder.",
-   "source": "wiki",
-   "wiki_url": "https://ja.wikipedia.org/wiki/%E6%A1%91%E5%8E%9F%E7%A7%80%E4%BE%8D"
   },
   {
    "no": "127",
@@ -2267,25 +2058,6 @@
    "fact_en": "He is an outfielder from Fukuoka who throws and bats right.",
    "source": "wiki",
    "wiki_url": "https://ja.wikipedia.org/wiki/%E9%87%8D%E6%9D%BE%E5%87%B1%E4%BA%BA"
-  },
-  {
-   "no": "168",
-   "name": "佐藤 航太",
-   "kana": "さとう・こうた",
-   "en": "Kota Sato",
-   "pos": "外野手",
-   "pos_en": "outfielder",
-   "ikusei": true,
-   "born": "2004.04.07",
-   "height_cm": "184",
-   "weight_kg": "71",
-   "throws": "右",
-   "bats": "右",
-   "from": "東京都",
-   "fact_ja": "とうきょうしゅっしん、みぎなげみぎうちのがいやしゅだよ。",
-   "fact_en": "He is an outfielder from Tokyo who throws and bats right.",
-   "source": "wiki",
-   "wiki_url": "https://ja.wikipedia.org/wiki/%E4%BD%90%E8%97%A4%E8%88%AA%E5%A4%AA"
   },
   {
    "no": "173",
