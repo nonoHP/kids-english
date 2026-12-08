@@ -1,4 +1,4 @@
-# しゃしんの でどころ（credits.html）を data/photo_credits.json から つくる
+# しゃしん・おとの でどころ（credits.html）を data/photo_credits.json・data/sound_credits.json から つくる
 #   python tools/build_credits.py
 import json, os, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -8,6 +8,12 @@ for c in cr:
     e = lambda k: html.escape(c.get(k) or '')
     lic = f'<a href="{e("licurl")}">{e("license")}</a>' if c.get('licurl') else e('license')
     rows.append(f'<tr><td><img src="img/{e("img")}.webp" alt="" loading="lazy"></td><td>{e("name")}</td><td><a href="{e("page")}">{e("file")}</a></td><td>{e("artist")}</td><td>{lic}</td></tr>')
+sp = os.path.join(ROOT, 'data', 'sound_credits.json')
+srows = []
+for c in (json.load(open(sp, encoding='utf-8')) if os.path.exists(sp) else []):
+    e = lambda k: html.escape(c.get(k) or '')
+    lic = f'<a href="{e("licurl")}">{e("license")}</a>' if c.get('licurl') else e('license')
+    srows.append(f'<tr><td><audio controls preload="none" src="snd/{e("snd")}.mp3"></audio></td><td>{e("name")}</td><td><a href="{e("page")}">{e("file")}</a></td><td>{e("artist")}</td><td>{lic}</td></tr>')
 doc = f'''<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>しゃしんの でどころ</title>
@@ -16,7 +22,12 @@ doc = f'''<!DOCTYPE html>
 <p>のりものの しゃしんは ウィキメディア・コモンズの じゆうに つかえる しゃしんです（ライセンスは それぞれの しゃしんの とおり）。ちいさく したり、きりとったり して つかって います。</p>
 <table><tr><th></th><th>なまえ</th><th>ファイル</th><th>さつえい・さくしゃ</th><th>ライセンス</th></tr>
 {"".join(rows)}
+</table>
+<h2>おとの でどころ</h2>
+<p>「おとあそび」の おとは ウィキメディア・コモンズの じゆうに つかえる おとです。さいしょの 4びょうに きって、おおきさを そろえて います。</p>
+<table><tr><th></th><th>なまえ</th><th>ファイル</th><th>さくしゃ</th><th>ライセンス</th></tr>
+{"".join(srows)}
 </table></body></html>
 '''
 open(os.path.join(ROOT, 'credits.html'), 'w', encoding='utf-8', newline='\n').write(doc)
-print('でどころ', len(rows))
+print('でどころ しゃしん', len(rows), 'おと', len(srows))
