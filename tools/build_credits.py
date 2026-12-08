@@ -23,6 +23,8 @@ doc = f'''<!DOCTYPE html>
 <table><tr><th></th><th>なまえ</th><th>ファイル</th><th>さつえい・さくしゃ</th><th>ライセンス</th></tr>
 {"".join(rows)}
 </table>
+<h2>えいごの こえ</h2>
+<p>えいごの こえは <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a>（hexgrad、Apache License 2.0）で つくりました。</p>
 <h2>おとの でどころ</h2>
 <p>「おとあそび」の おとは ウィキメディア・コモンズの じゆうに つかえる おとです。さいしょの 4びょうに きって、おおきさを そろえて います。</p>
 <table><tr><th></th><th>なまえ</th><th>ファイル</th><th>さくしゃ</th><th>ライセンス</th></tr>
