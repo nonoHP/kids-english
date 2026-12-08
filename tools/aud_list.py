@@ -21,6 +21,8 @@ col=r'''window.__AUDLIST=()=>{const out=new Map();const PV=['am_puck','am_liam',
  /* おとと もじ：データの なかの えいたんごを ぜんぶ（よみかえ oW も）、もじ A〜Z・a〜z */
  const walk=x=>{if(typeof x==='string'){if(/^[A-Za-z][A-Za-z' -]*$/.test(x)){add(x,NV);try{add(oW(x),NV)}catch(e){}}}else if(Array.isArray(x))x.forEach(walk);else if(x&&typeof x==='object')Object.values(x).forEach(walk)};
  LES.forEach(U=>{if(U.oto)walk(U.oto)});'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(c=>{add(c,NV);add(c.toLowerCase(),NV)});
+ /* ちずの えき：「Now we are at ○○ Station.」（365マス） */
+ JNM.forEach(n=>add(n[1],NV));
  EXTRA.forEach(x=>add(x.t,x.v));for(let d=1;d<=365;d++)add(`Day ${d} clear! Great job, SOUMA!`,NV);
  return [...out.values()]};'''
 # てんけんで みつかった ぬけ（tools/aud_extra.json）も いれる

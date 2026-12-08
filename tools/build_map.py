@@ -2,6 +2,7 @@
 #   python tools/build_map.py
 # 日本の形：data/japan_ne50.json（Natural Earth 50m・パブリックドメイン）
 # 駅の順番：下の PL（しおさい＝ひがしまわり の じゅん。あずさは ぎゃくまわり）
+# あいだの マスの えき：data/map_stations.json（ぜんぶ ほんものの えき・みちのえき・こう・くうこう。マスの かずも ここで きまる）
 import json, math, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -152,41 +153,52 @@ def land_path():
     return ''.join(out)
 
 
+ST = json.load(open(os.path.join(ROOT, 'data', 'map_stations.json'), encoding='utf-8'))
+KIND_JA = {'e': '{} えき', 'm': 'みちのえき {}', 'k': '{} こう', 'a': '{} くうこう', '': '{}'}
+KIND_EN = {'e': '{} Station', 'm': '{} Roadside Station', 'k': '{} Port', 'a': '{} Airport', '': '{}'}
+
+
+def label(kana, en, kind):
+    """マスの なまえ（にほんご）と えいごの ぶん"""
+    ja = KIND_JA[kind].format(kana)
+    name = KIND_EN[kind].format(en)
+    if kind == '':
+        sen = f'Now we are at {name}.' if name.startswith('the ') else f'Now we are in {name}.'
+    else:
+        sen = f'Now we are at {name}.'
+    return [ja, sen]
+
+
 def route():
+    """マスの いち：くぎりの あいだは data/map_stations.json の ほんものの えき（いど・けいど）"""
     n = len(PL)
-    seg = []
-    for i in range(1, n):
-        a, b = PL[i - 1], PL[i]
-        x1, y1 = xy(a[1], a[2])
-        x2, y2 = xy(b[1], b[2])
-        d = math.hypot(x2 - x1, y2 - y1)
-        w = d * (0.25 if b[5] in 'pf' else 1.0)
-        seg.append(w)
-    free = DAYS - n
-    tot = sum(seg)
-    raw = [w / tot * free for w in seg]
-    cnt = [int(r) for r in raw]
-    for i in sorted(range(len(raw)), key=lambda i: -(raw[i] - cnt[i]))[:free - sum(cnt)]:
-        cnt[i] += 1
+    seg = ST['seg']
+    assert len(seg) == n - 1, (len(seg), n)
+    assert n + sum(len(x) for x in seg) == DAYS, n + sum(len(x) for x in seg)
+    def maj(p):
+        m = ST['major'][p[0]]
+        return label(p[0], m['en'], m['kind'])
     stops = [[*map(lambda v: round(v, 1), xy(PL[0][1], PL[0][2])), 0]]
+    names = [maj(PL[0])]
     for i in range(1, n):
-        x1, y1 = xy(PL[i - 1][1], PL[i - 1][2])
+        for kana, en, kind, title, lat, lon in seg[i - 1]:
+            x, y = xy(lat, lon)
+            stops.append([round(x, 1), round(y, 1), -1])
+            names.append(label(kana, en, kind))
         x2, y2 = xy(PL[i][1], PL[i][2])
-        m = cnt[i - 1]
-        for k in range(1, m + 1):
-            t = k / (m + 1)
-            stops.append([round(x1 + (x2 - x1) * t, 1), round(y1 + (y2 - y1) * t, 1), -1])
         stops.append([round(x2, 1), round(y2, 1), i])
+        names.append(maj(PL[i]))
     assert len(stops) == DAYS, len(stops)
-    return stops
+    return stops, names
 
 
 def main():
     land = land_path()
-    st = route()
+    st, nm = route()
     pl = [[p[0], p[3], p[4], p[5], p[6]] for p in PL]
     js = ('const JLAND=' + json.dumps(land) + ';\nconst JPL=' + json.dumps(pl, ensure_ascii=False) +
-          ';\nconst JST=' + json.dumps(st, separators=(',', ':')) + ';\n')
+          ';\nconst JST=' + json.dumps(st, separators=(',', ':')) +
+          ';\nconst JNM=' + json.dumps(nm, ensure_ascii=False, separators=(',', ':')) + ';\n')
     s = open(HTML, encoding='utf-8').read()
     s2, n = re.subn(r'/\*MAP\*/.*?/\*MAPEND\*/', lambda m: '/*MAP*/' + js + '/*MAPEND*/', s, flags=re.S)
     assert n == 1, 'index.html に /*MAP*/…/*MAPEND*/ が ない'
