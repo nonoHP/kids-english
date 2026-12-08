@@ -151,5 +151,50 @@
   "artist": "Free Sounds Library User Spanac",
   "license": "CC BY 3.0",
   "licurl": "https://creativecommons.org/licenses/by/3.0"
+ },
+ {
+  "snd": "s_bell",
+  "name": "bell",
+  "file": "Cathedral Fribourg bells ringing start 01.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Cathedral_Fribourg_bells_ringing_start_01.wav",
+  "artist": "Martin Thurnherr",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "snd": "s_frog",
+  "name": "frog",
+  "file": "Single Frog Croak.oga",
+  "page": "https://commons.wikimedia.org/wiki/File:Single_Frog_Croak.oga",
+  "artist": "MichaeltheFox8621",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "snd": "s_owl",
+  "name": "owl",
+  "file": "Strix aluco - Tawny Owl XC494801.mp3",
+  "page": "https://commons.wikimedia.org/wiki/File:Strix_aluco_-_Tawny_Owl_XC494801.mp3",
+  "artist": "Alvaro Ortiz Troncoso",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "snd": "s_ambulance",
+  "name": "ambulance",
+  "file": "Ambulance Sounds2.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Ambulance_Sounds2.wav",
+  "artist": "Demircimehmed",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "snd": "s_whistle",
+  "name": "whistle",
+  "file": "218318 splicesound referee-whistle-blow-gymnasium.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:218318_splicesound_referee-whistle-blow-gymnasium.wav",
+  "artist": "SpliceSound",
+  "license": "CC0",
+  "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
  }
 ]

@@ -1229,7 +1229,7 @@ const DEC=['cat','hat','map','bag','pig','pin','sad','dog','log','box','fox','su
 {const A=QE,W=(w,j,k,e,ex)=>({w,j,k,a:OK(w,e),ex}),X=(w,j,k,x,e,ex)=>({w,j,k,x,a:OK(w,e),ex});const T0=LES.length;
 LES.push(
 /* ---------- S0 おとあそび（もじは ださない） ---------- */
-{st:0,days:6,u:'Listen!',t:'まわりの おと',oto:{k:'snd',set:['train','car','dog','cat','bird','rain','clock','door','plane','ship']},
+{st:0,days:6,u:'Listen!',t:'まわりの おと',oto:{k:'snd',set:['train','car','dog','cat','bird','rain','clock','door','plane','ship','ambulance']},
 w:[W('train','でんしゃ','トレイン','🚃',["The train is coming.","でんしゃが くるよ。"]),W('car','くるま','カー','🚗',["Beep beep! A car.","ブッブー！ くるまだ。"]),W('dog','いぬ','ドッグ','🐶',["The dog says woof.","いぬは ワンワン。"]),W('cat','ねこ','キャット','🐱',["The cat says meow.","ねこは ニャー。"]),W('bird','とり','バード','🐦',["A bird is singing.","とりが うたってる。"]),W('rain','あめ','レイン','🌧️',["Listen to the rain.","あめの おとを きいて。"]),W('clock','とけい','クロック','⏰',["Tick tock, says the clock.","とけいが チクタク。"]),W('door','ドア','ドア','🚪',["Knock knock! Open the door.","トントン！ ドアを あけて。"]),W('plane','ひこうき','プレイン','✈️',["The plane is in the sky.","ひこうきが そらに。"]),W('ship','ふね','シップ','🚢',["The ship is on the sea.","ふねが うみに いる。"]),W('bus','バス','バス','🚌',["Get on the bus.","バスに のろう。"]),W('listen','きいて','リッスン','👂',["Listen! What's that?","きいて！ あれは なに？"])],
 ph:[{e:'Listen!',j:'きいて！',a:A('👂')},{e:"What's that?",j:'あれは なに？',a:A('❓')},{e:"It's a train!",j:'でんしゃだ！',a:A('🚃')},{e:"It's a dog!",j:'いぬだ！',a:A('🐶')},{e:'Hello! Goodbye!',j:'こんにちは！ さようなら！',a:'wave'}],
 sp:[{e:'Hello!',j:'こんにちは！',p:'wave',n:[['hello','hi']]},{e:"It's a train!",j:'でんしゃだ！',p:A('🚃'),n:[['train']]},{e:'Goodbye!',j:'さようなら！',p:'bye',n:[['bye','goodbye']]}],
@@ -1598,7 +1598,7 @@ L.h=b=>{if(!b.classList.contains('choice')||L.gm.lock)return;const m=$('lMsg'),t
 round()};
 
 /* ===== おとと もじ（S0：おとあて・リズム・いん・はじめの おと・つなぐ／S1：もじの おと） ===== */
-const SNDF=new Set(["bee", "car", "cat", "chicken", "clock", "cow", "dog", "door", "drum", "duck", "guitar", "horse", "plane", "sheep", "ship", "train", "trumpet"]);const SNDA={};const SAYW={yoyo:'yo-yo'},SHOWW={yoyo:'yo-yo'};
+const SNDF=new Set(["ambulance", "bee", "bell", "car", "cat", "chicken", "clock", "cow", "dog", "door", "drum", "duck", "frog", "guitar", "horse", "owl", "plane", "sheep", "ship", "train", "trumpet", "whistle"]);const SNDA={};const SAYW={yoyo:'yo-yo'},SHOWW={yoyo:'yo-yo'};
 const synT=f=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return f(ac,ac.currentTime)}catch(e){}};
 const synPiano=()=>synT((a,t)=>{[523.25,659.25,783.99].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),t0=t+i*.35;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.35,t0+.01);g.gain.exponentialRampToValueAtTime(.001,t0+1.2);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+1.3)})});
 const synClap=(n,gap)=>synT((a,t)=>{for(let i=0;i<n;i++){const len=.09,b=a.createBuffer(1,Math.floor(a.sampleRate*len),a.sampleRate),d=b.getChannelData(0);for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*Math.pow(1-j/d.length,3);const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=1500;s.buffer=b;g.gain.value=1;s.connect(f).connect(g).connect(a.destination);s.start(t+.15+i*gap)}});
