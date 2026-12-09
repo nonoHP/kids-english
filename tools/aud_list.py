@@ -23,6 +23,8 @@ col=r'''window.__AUDLIST=()=>{const out=new Map();const PV=['am_puck','am_liam',
  LES.forEach(U=>{if(U.oto)walk(U.oto)});'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(c=>{add(c,NV);add(c.toLowerCase(),NV)});
  /* ちずの えき：「Now we are at ○○ Station.」（365マス） */
  JNM.forEach(n=>add(n[1],NV));
+ /* うた・おはなし（2026-12-09） */
+ SONGS.forEach(x=>{add(x.t,NV);x.l.forEach(y=>add(y[0],NV))});STORIES.forEach(x=>{add(x.t,NV);x.pg.forEach(y=>add(y[1],NV))});
  EXTRA.forEach(x=>add(x.t,x.v));for(let d=1;d<=365;d++)add(`Day ${d} clear! Great job, SOUMA!`,NV);
  return [...out.values()]};'''
 # てんけんで みつかった ぬけ（tools/aud_extra.json）も いれる

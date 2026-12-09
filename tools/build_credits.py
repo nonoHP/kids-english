@@ -30,6 +30,8 @@ doc = f'''<!DOCTYPE html>
 <table><tr><th></th><th>なまえ</th><th>ファイル</th><th>さくしゃ</th><th>ライセンス</th></tr>
 {"".join(srows)}
 </table>
+<h2>うた・おはなし</h2>
+<p>「うた」は むかしから うたわれて いる えいごの わらべうた（パブリックドメイン）です。メロディは アプリの なかで でんしおんで ならして います。「おはなし」は この アプリの ために つくった ものです。</p>
 <h2>ゲームの え・こうかおん</h2>
 <p>あそびの キャラクター・どうぶつ・さかな・くるま・うちゅう・はいけい（img/k_*）と こうかおん（snd/k_*）は <a href="https://kenney.nl/">Kenney</a> の そざい です（CC0・パブリックドメイン）。つかった パック：Toon Characters 1／Animal Pack Remastered／Fish Pack／Racing Pack／Space Shooter Remastered／Background Elements Remastered／Impact Sounds／Interface Sounds。</p>
 </body></html>
