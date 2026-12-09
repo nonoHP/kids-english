@@ -29,7 +29,10 @@ doc = f'''<!DOCTYPE html>
 <p>「おとあそび」の おとは ウィキメディア・コモンズの じゆうに つかえる おとです。さいしょの 4びょうに きって、おおきさを そろえて います。</p>
 <table><tr><th></th><th>なまえ</th><th>ファイル</th><th>さくしゃ</th><th>ライセンス</th></tr>
 {"".join(srows)}
-</table></body></html>
+</table>
+<h2>ゲームの え・こうかおん</h2>
+<p>あそびの キャラクター・どうぶつ・さかな・くるま・うちゅう・はいけい（img/k_*）と こうかおん（snd/k_*）は <a href="https://kenney.nl/">Kenney</a> の そざい です（CC0・パブリックドメイン）。つかった パック：Toon Characters 1／Animal Pack Remastered／Fish Pack／Racing Pack／Space Shooter Remastered／Background Elements Remastered／Impact Sounds／Interface Sounds。</p>
+</body></html>
 '''
 open(os.path.join(ROOT, 'credits.html'), 'w', encoding='utf-8', newline='\n').write(doc)
 print('でどころ しゃしん', len(rows), 'おと', len(srows))
