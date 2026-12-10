@@ -656,5 +656,10 @@
 "o:two": "o_two",
 "o:wash": "o_wash",
 "o:zebra": "o_zebra",
-"o:zoo": "o_zoo"
+"o:zoo": "o_zoo",
+"o:cow": "o_cow",
+"o:hair": "o_hair",
+"e:🍒": "w_cherry",
+"e:👂": "w_ears",
+"o:whats_that": "o_whats_that"
 }
