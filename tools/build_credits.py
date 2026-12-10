@@ -31,7 +31,7 @@ doc = f'''<!DOCTYPE html>
 {"".join(srows)}
 </table>
 <h2>うた・おはなし</h2>
-<p>「うた」は むかしから うたわれて いる えいごの わらべうた（パブリックドメイン）です。メロディは アプリの なかで でんしおんで ならして います。「おはなし」は この アプリの ために つくった ものです。</p>
+<p>「うた」の うたごえは <a href="https://pixabay.com/music/search/matthewmikemusic/">matthewmikemusic（Mike Cole）</a> さんの きょくで、<a href="https://pixabay.com/service/license-summary/">Pixabay Content License</a> で つかって います（Twinkle, Twinkle／ABC Song／Itsy Bitsy Spider／Mary Had a Little Lamb／This Old Man／Hush, Little Baby（Mockingbird）／All the Pretty Little Horses）。ながさを きって、おおきさを そろえて います。うたの ことばは むかしからの わらべうた（パブリックドメイン）です。「おはなし」は この アプリの ために つくった ものです。</p>
 <h2>ゲームの え・こうかおん</h2>
 <p>あそびの キャラクター・どうぶつ・さかな・くるま・うちゅう・はいけい（img/k_*）と こうかおん（snd/k_*）は <a href="https://kenney.nl/">Kenney</a> の そざい です（CC0・パブリックドメイン）。つかった パック：Toon Characters 1／Animal Pack Remastered／Fish Pack／Racing Pack／Space Shooter Remastered／Background Elements Remastered／Impact Sounds／Interface Sounds。</p>
 </body></html>
