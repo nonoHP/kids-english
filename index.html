@@ -755,15 +755,19 @@ const AEL=new Audio();AEL.preload='auto';let AQ=0;
 addEventListener('pointerdown',()=>{if(AEL._u)return;AEL._u=1;try{if(!AEL.src||AEL.paused){AEL.src='aud/_s.mp3';AEL.play().catch(()=>{})}}catch(e){}},true);
 const _sc=window.speechSynthesis?speechSynthesis.cancel.bind(speechSynthesis):()=>{};
 if(window.speechSynthesis)speechSynthesis.cancel=()=>{AQ++;try{AEL.pause()}catch(e){}try{_sc()}catch(e){}};
+/* にほんごの つくりおき（Fish Audio「フレンドリーな女性声」・2026-12-11）。ない ものは いままでの よみあげ */
+const JAUDK=new Set(/*JAUD*/[]/*JAUDEND*/);
+const jaKey=t=>fnv('ja|'+String(t).trim());
+const jParts=t=>{const k=jaKey(t);return JAUDK.has(k)?['@'+k]:null};
 const aParts=(t,v)=>{const ps=nmS(clean(String(t))).split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);return ps.length&&ps.every(p=>AUDK.has(fnv(v+'|'+p)))?ps.map(p=>fnv(v+'|'+p)):null};
 /* じゅんばんに ながす：x={t,l:'en'|'ja',r,v,pi,onstart,onend} */
 const playItems=(items,done)=>{const tok=++AQ;try{_sc()}catch(e){}try{AEL.pause()}catch(e){}let i=0;
  const next=()=>{if(tok!==AQ)return;if(i>=items.length){done&&done();return}const x=items[i++];let ended=false,to=0;
   const fin=()=>{if(ended||tok!==AQ)return;ended=true;clearTimeout(to);x.onend&&x.onend();next()};
   const tts=()=>{if(tok!==AQ)return;try{const ja=x.l==='ja',u=new SpeechSynthesisUtterance(ja?jaRead(x.t):nmS(clean(String(x.t))));u.lang=ja?'ja-JP':'en-US';u.rate=x.r||(ja?1:.85);if(x.pi)u.pitch=x.pi;const vv=ja?jaV():voice;if(vv)u.voice=vv;u.onstart=()=>x.onstart&&x.onstart();u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);to=setTimeout(fin,String(x.t).length*160+2500)}catch(e){fin()}};
-  const hs=x.l!=='ja'&&aParts(x.t,x.v||'af_heart');
+  const hs=x.l==='ja'?jParts(x.t):aParts(x.t,x.v||'af_heart');
   if(!hs)return tts();
-  let j=0;const one=()=>{if(tok!==AQ||ended)return;if(j>=hs.length)return fin();clearTimeout(to);to=setTimeout(()=>{AEL.onended=null;AEL.onerror=null;try{AEL.pause()}catch(e){}fin()},9000);AEL.src='aud/'+hs[j++]+'.mp3';AEL.playbackRate=Math.min(1.3,Math.max(.55,(x.r||.85)/.85));AEL.onended=one;AEL.onerror=()=>{AEL.onended=null;AEL.onerror=null;tts()};const p=AEL.play();if(j===1&&x.onstart)x.onstart();if(p&&p.catch)p.catch(()=>{if(tok===AQ&&!ended){AEL.onended=null;AEL.onerror=null;tts()}})};one()};
+  let j=0;const one=()=>{if(tok!==AQ||ended)return;if(j>=hs.length)return fin();clearTimeout(to);const k=hs[j++],jk=k[0]==='@';to=setTimeout(()=>{AEL.onended=null;AEL.onerror=null;try{AEL.pause()}catch(e){}fin()},jk?4000+String(x.t).length*260:9000);AEL.src=jk?'jaud/'+k.slice(1)+'.mp3':'aud/'+k+'.mp3';AEL.playbackRate=jk?1:Math.min(1.3,Math.max(.55,(x.r||.85)/.85));AEL.onended=one;AEL.onerror=()=>{AEL.onended=null;AEL.onerror=null;tts()};const p=AEL.play();if(j===1&&x.onstart)x.onstart();if(p&&p.catch)p.catch(()=>{if(tok===AQ&&!ended){AEL.onended=null;AEL.onerror=null;tts()}})};one()};
  next()};
 /* にほんごの よみかた じしょ（data/yomi.json → tools/build_yomi.py）と じょしの「は」「へ」 */
 const YOMI=/*YOMI*/[["1ばんめ","いちばんめ"],["2ばんめ","にばんめ"],["1かいで","いっかいで"],["1にち","いちにち"],["1ばん","いちばん"],["1まい","いちまい"],["〜",""],["・","、"]]/*YOMIEND*/;
@@ -1772,7 +1776,7 @@ const drawMap=()=>{const m=$('map');if(!m)return;if(S.dir!=='a'){S.dir='a';S.see
 $('map').addEventListener('pointerdown',e=>{if(JV.g1)return;JV.g1=1;if(!L&&!e.target.closest('button'))jGreet(jCur())});
 $('map').addEventListener('click',e=>{const b=e.target.closest('[data-jdir],[data-jgo],[data-jfull],[data-jd],[data-jcal],[data-jrev],[data-jmic],[data-jsay],[data-jhome],[data-jtr]');if(!b)return;if(b.dataset.jtr){openTrace();return}if(b.dataset.jhome){openHome((S.ord||[]).slice(-1)[0]);return}if(b.dataset.jsay){jGreet(jCur());return}if(b.dataset.jrev){openRev();return}if(b.dataset.jmic){openMic();return}
  if(b.dataset.jcal){JV.cal=!JV.cal;drawMap();return}
- if(b.dataset.jdir){S.dir=b.dataset.jdir;S.seen=0;save();drawMap();try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(jaRead(b.dataset.jdir==='a'?'あずさで しゅっぱつ しんこう！':'しおさいで しゅっぱつ しんこう！'));u.lang='ja-JP';speechSynthesis.speak(u)}catch(_){}return}
+ if(b.dataset.jdir){S.dir=b.dataset.jdir;S.seen=0;save();drawMap();try{playItems([{t:b.dataset.jdir==='a'?'あずさで しゅっぱつ しんこう！':'しおさいで しゅっぱつ しんこう！',l:'ja'}])}catch(_){}return}
  if(b.dataset.jfull){JV.full=!JV.full;drawMap();return}
  const d=b.dataset.jgo!=null?+b.dataset.jgo:(S.ord||[])[+b.dataset.jd];if(d!=null&&d<DP.length)openDay(d)});
 addEventListener('resize',()=>{if(!L)drawMap()});
@@ -1781,9 +1785,10 @@ const closeDay=()=>{try{speechSynthesis.cancel()}catch(e){}try{tuneStop()}catch(
 const GTXT={uta:'きょうの うた。まず きいてね。2かいめは いっしょに うたおう。',story:'おはなしを きこう。えを みながら きいてね。さいごに しつもんが あるよ。',exam:'しけん だよ。8わり できたら ごうかく！ まちがえても せつめいが あるから だいじょうぶ。',play:'きょうの あそびだよ。タッチして はじめてね。',rev:'まえに ならった ことばを おもいだそう。まちがえても だいじょうぶ。',mtest:'この たんげんの まとめテスト。8わり できたら ごうかく！',check:'たしかめの クイズ。えを えらんでね。わかる たんげんは とばせるよ。',oto:'おとを よく きいて、あう ものを タッチしてね。',pron:'カードの ことばの ただしい いいかたを きこう。ゆっくりも きけるよ。',role:'あいてと えいごで おしゃべり しよう。マイクを おして こたえてね。',game:'えいごを きいて、あう えを タッチ！ 1かいで あたれば ホームラン！',cards:'カードを タッチすると、えいごが きこえるよ。きこえたら、マイクを おして、おおきな こえで まねして いってね。ただしく いえたら、つぎの カードに すすめるよ。',quiz:'えいごを よく きいて、あう えを タッチしてね。',spell:'もじを じゅんばんに タッチして、ことばを つくってね。',listen:'かいわを よく きいてね。きいたら、しつもんの こたえの えを タッチしてね。',repeat:'えいごを きいたら、マイクに むかって おなじように いってね。ただしく いえたら、つぎに すすめるよ。',kaiwa:'しつもんを きいて、えいごで こたえてね。マイクを おしてから はなしてね。',role:'えの なかの ひとと えいごで おしゃべり しよう。じぶんの ばんに なったら、マイクに むかって こたえてね。',trace:'もじの かきかたを みたら、ゆびで なぞってね。さいごは じぶんで かいて みよう。',phrase:'タッチして、まねして いってね。',speak:'マイクを おして、えいごで いってね。'};
 const gq={on:false,f:null,t:0};
 const gHold=f=>{if(gq.on){gq.f=f;return true}return false};
-const gEnd=()=>{if(!gq.on)return;gq.on=false;clearTimeout(gq.t);const f=gq.f;gq.f=null;if(f)f()};
-const gStop=()=>{if(!gq.on)return;gq.on=false;gq.f=null;clearTimeout(gq.t);try{speechSynthesis.cancel()}catch(e){}};
-const guide=t=>{gStop();if(!t)return;try{speechSynthesis.cancel();try{AEL.pause()}catch(e){}const u=new SpeechSynthesisUtterance(jaRead(t));u.lang='ja-JP';u.rate=1.05;const v=jaV();if(v)u.voice=v;u.onend=gEnd;u.onerror=gEnd;gq.on=true;gq.t=setTimeout(gEnd,t.length*190+1800);const my=gq.t;setTimeout(()=>{if(gq.on&&gq.t===my)speechSynthesis.speak(u)},150)}catch(e){gq.on=false}};
+const gEnd=()=>{if(!gq.on)return;gq.on=false;gq.a=0;clearTimeout(gq.t);const f=gq.f;gq.f=null;if(f)f()};
+const gStop=()=>{if(!gq.on)return;gq.on=false;gq.f=null;clearTimeout(gq.t);if(gq.a){gq.a=0;try{AEL.onended=null;AEL.onerror=null;AEL.pause()}catch(e){}}try{speechSynthesis.cancel()}catch(e){}};
+const guideT=t=>{try{speechSynthesis.cancel();try{AEL.pause()}catch(e){}const u=new SpeechSynthesisUtterance(jaRead(t));u.lang='ja-JP';u.rate=1.05;const v=jaV();if(v)u.voice=v;u.onend=gEnd;u.onerror=gEnd;gq.on=true;gq.t=setTimeout(gEnd,t.length*190+1800);const my=gq.t;setTimeout(()=>{if(gq.on&&gq.t===my)speechSynthesis.speak(u)},150)}catch(e){gq.on=false}};
+const guide=t=>{gStop();if(!t)return;const jp=jParts(t);if(jp){try{speechSynthesis.cancel()}catch(e){}try{AEL.pause()}catch(e){}gq.on=true;gq.a=1;gq.t=setTimeout(gEnd,String(t).length*260+4000);const my=gq.t;const bad=()=>{if(gq.t!==my||!gq.a)return;AEL.onended=null;AEL.onerror=null;gq.a=0;clearTimeout(gq.t);guideT(t)};setTimeout(()=>{if(!(gq.on&&gq.t===my))return;try{AEL.onended=()=>{if(gq.t===my)gEnd()};AEL.onerror=bad;AEL.src='jaud/'+jp[0].slice(1)+'.mp3';AEL.playbackRate=1;const p=AEL.play();if(p&&p.catch)p.catch(bad)}catch(e){bad()}},150);return}guideT(t)};
 const lHead=()=>{const d=L.d,st=stepsOf(d),p=LP(d);return `<div class="khead"><button class="chip homeb" data-act="back" aria-label="ちずに もどる">🏠</button><b>Day${dayNo(d)} <span class="en">${L.D.u}</span></b><div class="guide"><span class="cond" aria-hidden="true">🧑‍✈️</span><span id="gTxt">${GTXT[st[L.si]]||""}</span><button class="chip gsay" data-act="gsay" aria-label="もういちど きく">🔊</button></div></div><div class="steps">${st.map((s,i)=>`<button class="stp${p.s.includes(s)?' ok':''}${i===L.si?' cur':''}" data-step="${i}">${i+1}. ${s==='oto'&&LES[DP[d].u]&&LES[DP[d].u].st===0?'はつおん':LSTEP[s]}</button>`).join('')}</div><div id="lb"></div>`};
 const nextBar=t=>`<div class="nextbar"><button class="big" data-act="next" id="lNext">${t||'つぎへ すすむ'}</button></div>`;
 const renderStep=()=>{try{tuneStop()}catch(e){}L.h=null;L.next=null;L.heard=null;$('lesson').innerHTML=lHead();guide(GTXT[stepsOf(L.d)[L.si]]||'');$('lesson').classList.toggle('s0',LES[DP[L.d].u]&&LES[DP[L.d].u].st===0&&!DP[L.d].g);({exam:()=>stExam('exam'),play:stPlay,rev:stRev,mtest:()=>stExam('unit'),check:stCheck,oto:()=>LES[DP[L.d].u]&&LES[DP[L.d].u].st===0?stPron():stOto(),game:stGame,cards:stCards,quiz:stQuiz,spell:stSpell,phrase:stPhrase,speak:stSpeak,kaiwa:stKaiwa,listen:stListen,repeat:stRepeat,role:stRole,uta:stUta,story:stStory,trace:stTrace})[stepsOf(L.d)[L.si]]()};
