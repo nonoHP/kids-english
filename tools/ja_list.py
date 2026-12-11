@@ -30,6 +30,10 @@ with sync_playwright() as p:
     b = p.chromium.launch(channel='msedge'); pg = b.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(pathlib.Path(tp).as_uri()); pg.wait_for_timeout(800)
     L = pg.evaluate('LIT=>__JALIST(LIT)', lit); b.close()
+# みじかい ことばは ひらがなだけだと こえが ぶれる → つくる ときだけ かんじまじりで わたす（がめんの もじは そのまま）
+YOMIF = {'こたえは': '答えは、', 'おしい！': '惜しい！', 'かった！': '勝った！', 'ごうかく！': '合格！', 'こんどは いっしょに うたおう！': '今度は一緒に歌おう！', 'まねして いってみよう。': '真似して言ってみよう。', 'では まねして いってみよう': 'では、真似して言ってみよう。', 'いっしょに れんしゅう しよう！': '一緒に練習しよう！', 'もういちど ちょうせん しよう！': 'もう一度挑戦しよう！', 'ごうかく！ よく がんばったね！': '合格！よく頑張ったね！', 'にがての ことばは また でるよ': '苦手な言葉は、また出るよ。'}
+for x in L:
+    if x['t'] in YOMIF: x['r'] = YOMIF[x['t']]
 L.sort(key=lambda x: x['p'])
 json.dump(L, open(os.path.join(T, 'jalist.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 from collections import Counter
