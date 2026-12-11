@@ -2,3 +2,4 @@ tools/audlist.json
 gas/
 tools/jalist.json
 jaud/*.mp3
+__pycache__/
